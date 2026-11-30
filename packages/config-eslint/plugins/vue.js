@@ -149,6 +149,7 @@ export const vue = (config = []) =>
         'vue/no-content-outside-block': ['error'],
         'vue/no-custom-modifiers-on-v-model': 'off',
         'vue/no-deprecated-delete-set': ['error'],
+        'vue/no-deprecated-html-elements': ['error'],
         'vue/no-deprecated-model-definition': ['error'],
         'vue/no-deprecated-scope-attribute': ['error'],
         'vue/no-deprecated-slot-attribute': ['error'],
