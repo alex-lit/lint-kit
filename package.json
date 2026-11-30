@@ -36,10 +36,16 @@
   ],
   "type": "module",
   "main": "README.md",
+  "bin": {
+    "lint-kit": "./bin/lint-kit.js"
+  },
   "files": [
     ".markdownlint.json",
     ".npmpackagejsonlintrc.json",
     ".npmrc",
+    "bin",
+    "cli",
+    "!cli/**/*.test.js",
     "commitlint.config.js",
     "eslint.config.js",
     "lint-staged.config.js",
@@ -55,25 +61,32 @@
   "scripts": {
     "check:editorconfig": "./scripts/check.editorconfig.sh",
     "i": "./scripts/i.sh",
-    "preinstall": "./scripts/preinstall.sh",
     "lint": "time ./scripts/lint.sh",
-    "lint:eslint": "time ./scripts/lint.eslint.sh",
-    "lint:htmllint": "time ./scripts/lint.htmllint.sh",
-    "lint:markdownlint": "time ./scripts/lint.markdownlint.sh",
-    "lint:npmlint": "time ./scripts/lint.npmlint.sh",
-    "lint:stylelint": "time ./scripts/lint.stylelint.sh",
+    "lint:css": "time ./scripts/lint.css.sh",
+    "lint:es": "time ./scripts/lint.es.sh",
+    "lint:html": "time ./scripts/lint.html.sh",
+    "lint:md": "time ./scripts/lint.md.sh",
+    "lint:npm": "time ./scripts/lint.npm.sh",
     "ou": "./scripts/ou.sh",
     "prepare": "simple-git-hooks",
     "release": "./scripts/release.sh",
     "semver": "./scripts/semver.sh",
+    "test": "node --test \"cli/**/*.test.js\"",
     "up": "./scripts/up.sh"
   },
   "simple-git-hooks": {
     "pre-commit": "npx lint-staged",
     "commit-msg": "npx commitlint --edit"
   },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "jsonc-parser": "^3.3.1"
+  },
   "devDependencies": {
     "changelogen": "^0.6.2",
     "radash": "^12.1.1"
+  },
+  "engines": {
+    "node": ">=22.22.2"
   }
 }

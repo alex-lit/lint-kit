@@ -32,7 +32,7 @@
     "utils"
   ],
   "scripts": {
-    "lint": "cd ../../ && ./scripts/lint.stylelint.sh",
+    "lint": "cd ../../ && ./scripts/lint.css.sh",
     "ou": "../../scripts/ou.sh",
     "release": "../../scripts/release.sh",
     "semver": "../../scripts/semver.sh",

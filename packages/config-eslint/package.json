@@ -37,7 +37,7 @@
   "scripts": {
     "inspect": "npx @eslint/config-inspector@latest --no-open",
     "inspect:build": "npx @eslint/config-inspector@latest build",
-    "lint": "cd ../../ && ./scripts/lint.eslint.sh",
+    "lint": "cd ../../ && ./scripts/lint.es.sh",
     "ou": "../../scripts/ou.sh",
     "release": "../../scripts/release.sh",
     "semver": "../../scripts/semver.sh",

@@ -31,7 +31,7 @@
     "index.json"
   ],
   "scripts": {
-    "lint": "cd ../../ && ./scripts/lint.npmlint.sh",
+    "lint": "cd ../../ && ./scripts/lint.npm.sh",
     "ou": "../../scripts/ou.sh",
     "release": "../../scripts/release.sh",
     "semver": "../../scripts/semver.sh",

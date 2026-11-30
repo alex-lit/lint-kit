@@ -28,6 +28,12 @@ Markdown-файлов. Пакет подключается одной строк
 npm i @alexlit/config-markdownlint -D
 ```
 
+Или интерактивно, вместе с остальными пакетами:
+
+```bash
+npx @alexlit/lint-kit
+```
+
 ## Быстрый старт
 
 ```json

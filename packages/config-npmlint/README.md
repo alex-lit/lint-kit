@@ -29,6 +29,12 @@
 npm i @alexlit/config-npmlint -D
 ```
 
+Или интерактивно, вместе с остальными пакетами:
+
+```bash
+npx @alexlit/lint-kit
+```
+
 ## Быстрый старт
 
 ```json

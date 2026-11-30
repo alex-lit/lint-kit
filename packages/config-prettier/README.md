@@ -39,6 +39,12 @@ JSON и утилит Tailwind CSS. Вместо того чтобы подклю
 npm i @alexlit/config-prettier -D
 ```
 
+Или интерактивно, вместе с остальными пакетами:
+
+```bash
+npx @alexlit/lint-kit
+```
+
 ## Быстрый старт
 
 ```js

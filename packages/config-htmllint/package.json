@@ -32,7 +32,7 @@
     "index.d.ts"
   ],
   "scripts": {
-    "lint": "cd ../../ && ./scripts/lint.htmllint.sh",
+    "lint": "cd ../../ && ./scripts/lint.html.sh",
     "ou": "../../scripts/ou.sh",
     "release": "../../scripts/release.sh",
     "semver": "../../scripts/semver.sh",

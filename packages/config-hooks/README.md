@@ -34,6 +34,12 @@
 npm i @alexlit/config-hooks -D
 ```
 
+Или интерактивно, вместе с остальными пакетами:
+
+```bash
+npx @alexlit/lint-kit
+```
+
 ## Подключение
 
 ### 1. commitlint

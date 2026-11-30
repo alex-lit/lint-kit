@@ -2,7 +2,13 @@ import { defineConfig, plugins } from '@alexlit/config-eslint';
 import path from 'node:path';
 
 export default defineConfig({
-  options: { files: ['**/*.js'], rules: { 'no-restricted-imports': 'off' } },
+  options: [
+    { files: ['**/*.js'], rules: { 'no-restricted-imports': 'off' } },
+    {
+      files: ['cli/**/*.test.js'],
+      rules: { 'vitest/no-import-node-test': 'off' },
+    },
+  ],
   plugins: [
     plugins.javascript(),
     plugins.deMorgan(),

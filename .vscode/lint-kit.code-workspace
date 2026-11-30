@@ -2,34 +2,24 @@
   "folders": [{ "path": "../" }],
   "settings": {
     "workbench.colorCustomizations": {
-      "activityBar.background": "#1a1a1a",
-      "activityBar.inactiveForeground": "#e7e7e799",
-      "activityBar.activeBackground": "#1a1a1a",
-      "activityBar.activeBorder": "#e7e7e7",
-      "activityBar.foreground": "#e7e7e7",
-      "activityBarBadge.background": "#606020",
-      "activityBarBadge.foreground": "#e7e7e7",
-      "activityBarTop.activeBackground": "#1a1a1a",
-      "activityBarTop.activeBorder": "#e7e7e7",
-      "activityBarTop.background": "#1a1a1a",
-      "activityBarTop.foreground": "#e7e7e7",
-      "activityBarTop.inactiveForeground": "#e7e7e799",
-      "commandCenter.border": "#e7e7e799",
-      "commandCenter.foreground": "#e7e7e7",
-      "sash.hoverBorder": "#1a1a1a",
-      "statusBar.background": "#000000",
-      "statusBar.debuggingBackground": "#000000",
-      "statusBar.debuggingForeground": "#e7e7e7",
-      "statusBar.foreground": "#e7e7e7",
-      "statusBar.inactiveBackground": "#000000",
-      "statusBarItem.hoverBackground": "#1a1a1a",
-      "statusBarItem.remoteBackground": "#782828",
-      "statusBarItem.remoteForeground": "#e7e7e7",
-      "titleBar.activeBackground": "#000000",
-      "titleBar.activeForeground": "#e7e7e7",
-      "titleBar.inactiveBackground": "#00000099",
-      "titleBar.inactiveForeground": "#e7e7e799"
+      // фон левой полосы (modern UI)
+      "modernActivityBar.background": "#4C4531",
+      "modernActivityBar.inactiveBackground": "#4C4531",
+      "modernActivityBar.border": "#4C4531",
+
+      // полупрозрачная подсветка активного и наведённого пункта
+      "modernActivityBarItem.activeBackground": "#ffffff33",
+      "modernActivityBarItem.activeForeground": "#ffffff",
+      "modernActivityBarItem.hoverBackground": "#ffffff1a",
+      "modernActivityBarItem.hoverForeground": "#ffffff",
+
+      // цвета иконок
+      "activityBar.foreground": "#ffffff",
+      "activityBar.inactiveForeground": "#ffffffb3",
+
+      // запасной вариант, если modern UI когда-нибудь выключат
+      "activityBar.background": "#4C4531",
+      "activityBar.border": "#4C4531",
     },
-    "peacock.color": "#000000",
   },
 }
