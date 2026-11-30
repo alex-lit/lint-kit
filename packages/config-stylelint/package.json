@@ -1,6 +1,6 @@
 {
   "name": "@alexlit/config-stylelint",
-  "version": "67.0.2",
+  "version": "67.0.4",
   "private": false,
   "description": "Stylelint config",
   "keywords": [
@@ -52,7 +52,7 @@
     "stylelint-declaration-block-no-ignored-properties": "^3.1.0",
     "stylelint-gamut": "^2.0.2",
     "stylelint-high-performance-animation": "^2.1.0",
-    "stylelint-media-use-custom-media": "^4.1.0",
+    "stylelint-media-use-custom-media": "^5.0.0",
     "stylelint-no-indistinguishable-colors": "^2.3.1",
     "stylelint-no-nested-media": "^0.1.0",
     "stylelint-no-unresolved-module": "^2.6.0",
@@ -62,7 +62,7 @@
     "stylelint-prettier": "^5.1.0",
     "stylelint-scss": "^7.5.0",
     "stylelint-selector-no-empty": "^1.0.9",
-    "stylelint-use-nesting": "^6.0.2"
+    "stylelint-use-nesting": "^7.0.0"
   },
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
