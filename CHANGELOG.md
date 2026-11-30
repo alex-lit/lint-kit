@@ -1,4 +1,20 @@
 
+## v225.0.0
+
+[compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@224.3.0...v225.0.0)
+
+### 🚀 Enhancements
+
+- **lint-kit:** Добавить интерактивный установщик ([7fae90d9](https://github.com/alex-lit/lint-kit/commit/7fae90d9))
+
+### 🏡 Chore
+
+- **@alexlit/config-eslint:** Bump version ([364b95ab](https://github.com/alex-lit/lint-kit/commit/364b95ab))
+
+### ❤️ Contributors
+
+- Alexey Litovchenko ([@alex-lit](https://github.com/alex-lit))
+
 ## v224.3.0
 
 [compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@224.2.0...v224.3.0)
