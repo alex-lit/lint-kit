@@ -21,7 +21,6 @@ process.stdout.on('error', (error) => {
 try {
   assertNodeVersion(process.versions.node, MIN_NODE_VERSION);
 
-  // eslint-disable-next-line import-x/no-useless-path-segments -- Node.js ESM требует явный index.js
   const { run } = await import('../cli/index.js');
 
   await run(process.argv.slice(2));

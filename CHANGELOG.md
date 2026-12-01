@@ -1,4 +1,16 @@
 
+## v225.0.3
+
+[compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@225.0.2...v225.0.3)
+
+### 🏡 Chore
+
+- **@alexlit/config-eslint:** Bump version ([0ad47883](https://github.com/alex-lit/lint-kit/commit/0ad47883))
+
+### ❤️ Contributors
+
+- Alexey Litovchenko ([@alex-lit](https://github.com/alex-lit))
+
 ## v225.0.2
 
 [compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@225.0.1...v225.0.2)

@@ -12,7 +12,7 @@
  * заменяющий, этот отбрасывается установщиком.
  */
 const ESLINT_PLUGINS = [
-  { hint: 'Упрощает логические выражения', id: 'deMorgan' },
+  { hint: 'Упрощает логические выражения', id: 'deMorgan', recommended: true },
   { hint: 'Базовые правила JavaScript', id: 'javascript', recommended: true },
   { hint: 'Проверяет импорты и модули', id: 'importX', recommended: true },
   { hint: 'Проверяет JSDoc-комментарии', id: 'jsdoc', recommended: true },
@@ -55,7 +55,7 @@ const ESLINT_PLUGINS = [
 /** Плагины Prettier в порядке подключения. */
 const PRETTIER_PLUGINS = [
   { hint: 'Форматирует JSDoc', id: 'jsdoc', recommended: true },
-  { hint: 'Форматирует MDC-документы', id: 'mdc' },
+  { hint: 'Форматирует MDC-документы', id: 'mdc', recommended: true },
   { hint: 'Сортирует package.json', id: 'packageJson', recommended: true },
   { hint: 'Форматирует PHP', id: 'php' },
   { hint: 'Форматирует Pug', id: 'pug' },
@@ -83,7 +83,7 @@ const STYLELINT_PLUGINS = [
     id: 'declarationBlockNoIgnoredProperties',
     recommended: true,
   },
-  { hint: 'Цветовой охват', id: 'gamut', recommended: true },
+  { hint: 'Цветовой охват', id: 'gamut', recommended: false },
   {
     hint: 'Производительность анимаций',
     id: 'highPerformanceAnimation',
@@ -97,11 +97,11 @@ const STYLELINT_PLUGINS = [
   },
   { hint: 'Неразличимые цвета', id: 'noIndistinguishableColors' },
   { hint: 'Вложенные медиа-запросы', id: 'noNestedMedia', recommended: true },
-  { hint: 'Разрешение импортов', id: 'noUnresolvedModule', recommended: true },
+  { hint: 'Разрешение импортов', id: 'noUnresolvedModule', recommended: false },
   {
     hint: 'Поддержка браузерами',
     id: 'noUnsupportedBrowserFeatures',
-    recommended: true,
+    recommended: false,
   },
   { hint: 'Порядок свойств и селекторов', id: 'order', recommended: true },
   { hint: 'Правила SCSS', id: 'scss', recommended: true },
@@ -168,7 +168,7 @@ export const PACKAGES = [
     id: 'markdownlint',
     name: '@alexlit/config-markdownlint',
     plugins: [],
-    preselected: false,
+    preselected: true,
     script: {
       name: 'lint:md',
       value: 'markdownlint "**/*.md" --fix --ignore-path .gitignore',
