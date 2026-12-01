@@ -24,7 +24,11 @@ import {
   readPackageJson,
 } from './project.js';
 import { collectSelection, confirmPlan, finish } from './prompts.js';
-import { getRecommendedPlugins, renderConfig } from './render.js';
+import {
+  dropSupersededPlugins,
+  getRecommendedPlugins,
+  renderConfig,
+} from './render.js';
 import { getExampleName, isFileExists, writeConfigFile } from './write.js';
 
 const GIT_HOOKS_CONFIG = {
@@ -158,6 +162,7 @@ const buildSummary = ({
   packageIds,
   plugins,
   pm,
+  replacedLines,
   requiresLegacyPeerDeps,
   requiresNpmrc,
   scripts,
@@ -198,7 +203,12 @@ const buildSummary = ({
       ? [`Дополнительно: ${extraNames.join(', ')}`]
       : []),
     ...(pluginLines.length > 0
-      ? ['', 'Плагины:', ...pluginLines.map((line) => `  ${line}`)]
+      ? [
+          '',
+          'Плагины:',
+          ...pluginLines.map((line) => `  ${line}`),
+          ...replacedLines.map((line) => `  ${line}`),
+        ]
       : []),
     ...(fileLines.length > 0
       ? ['', 'Файлы:', ...fileLines.map((line) => `  ${line}`)]
@@ -276,6 +286,23 @@ const buildPlan = async ({
 
   const requiresNpmrc = requiresLegacyPeerDeps && flags.npmrc;
 
+  const resolved = Object.fromEntries(
+    selectedPackages.map((pkg) => [
+      pkg.id,
+      dropSupersededPlugins(pkg, plugins[pkg.id] ?? []),
+    ]),
+  );
+
+  const resolvedPlugins = Object.fromEntries(
+    Object.entries(resolved).map(([packageId, { ids }]) => [packageId, ids]),
+  );
+
+  const replacedLines = selectedPackages.flatMap((pkg) =>
+    resolved[pkg.id].replaced.map(
+      ({ by, id }) => `${pkg.title}: ${id} заменён на ${by}`,
+    ),
+  );
+
   const installNames = selectedPackages
     .filter((pkg) => !isDependencyInstalled(packageJson, pkg.name))
     .map((pkg) => pkg.name);
@@ -283,7 +310,7 @@ const buildPlan = async ({
   const extraNames = [
     ...new Set(
       selectedPackages.flatMap((pkg) =>
-        (plugins[pkg.id] ?? []).flatMap(
+        (resolvedPlugins[pkg.id] ?? []).flatMap(
           (pluginId) =>
             pkg.plugins.find((plugin) => plugin.id === pluginId)?.extraDeps ??
             [],
@@ -299,7 +326,7 @@ const buildPlan = async ({
         collision: Object.hasOwn(existingConfigs, config.kind),
         content: renderConfig(config.kind, {
           packageIds,
-          plugins: plugins[pkg.id] ?? [],
+          plugins: resolvedPlugins[pkg.id] ?? [],
         }),
         targetExists: await isFileExists(path.join(flags.cwd, config.file)),
       })),
@@ -326,8 +353,9 @@ const buildPlan = async ({
     hooksSelected,
     installNames,
     packageIds,
-    plugins,
+    plugins: resolvedPlugins,
     pm,
+    replacedLines,
     requiresLegacyPeerDeps,
     requiresNpmrc,
     scripts,

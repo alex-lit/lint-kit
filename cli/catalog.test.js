@@ -23,3 +23,16 @@ test('все плагины каталога существуют в пакет�
     });
   });
 });
+
+test('excludedBy ссылается на плагины того же пакета', () => {
+  PACKAGES.forEach((pkg) => {
+    pkg.plugins.forEach((plugin) => {
+      (plugin.excludedBy ?? []).forEach((id) => {
+        assert.ok(
+          pkg.plugins.some((item) => item.id === id),
+          `У пакета ${pkg.id} нет плагина ${id} из excludedBy`,
+        );
+      });
+    });
+  });
+});

@@ -14,6 +14,42 @@ export const getRecommendedPlugins = (packageInfo) =>
     .filter((plugin) => plugin.recommended)
     .map((plugin) => plugin.id);
 
+/**
+ * Отбросить плагины, которые заменяются другими выбранными плагинами.
+ *
+ * Замена описана полем `excludedBy` в каталоге: если выбран заменяющий плагин,
+ * заменяемый отбрасывается.
+ *
+ * @param {object} packageInfo - Описание пакета из каталога
+ * @param {string[]} pluginIds - Выбранные идентификаторы плагинов
+ *
+ * @returns {{ ids: string[]; replaced: { by: string; id: string }[] }}
+ *   Итоговый набор и список замен
+ */
+export const dropSupersededPlugins = (packageInfo, pluginIds) => {
+  const selected = new Set(pluginIds);
+  const replaced = [];
+
+  const ids = packageInfo.plugins
+    .filter((plugin) => selected.has(plugin.id))
+    .filter((plugin) => {
+      const replacement = (plugin.excludedBy ?? []).find((id) =>
+        selected.has(id),
+      );
+
+      if (replacement === undefined) {
+        return true;
+      }
+
+      replaced.push({ by: replacement, id: plugin.id });
+
+      return false;
+    })
+    .map((plugin) => plugin.id);
+
+  return { ids, replaced };
+};
+
 const renderPluginsConfig = ({ plugins, source }) => {
   const pluginLines = plugins.map((id) => `    plugins.${id}(),`);
 

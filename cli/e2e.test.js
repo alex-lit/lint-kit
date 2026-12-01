@@ -149,6 +149,31 @@ test('--plugins меняет набор плагинов', async () => {
   await rm(cwd, { force: true, recursive: true });
 });
 
+test('typescriptTypeChecked заменяет typescript', async () => {
+  const cwd = await createProject({ name: 'type-checked', type: 'module' });
+
+  const output = runCli(
+    [
+      '--yes',
+      '--only',
+      'eslint',
+      '--no-install',
+      '--plugins',
+      'eslint=typescript,typescriptTypeChecked',
+    ],
+    cwd,
+  );
+
+  assert.match(output, /ESLint: typescript заменён на typescriptTypeChecked/);
+
+  const content = await readFile(path.join(cwd, 'eslint.config.js'), 'utf8');
+
+  assert.ok(content.includes('plugins.typescriptTypeChecked()'));
+  assert.doesNotMatch(content, /plugins\.typescript\(\)/);
+
+  await rm(cwd, { force: true, recursive: true });
+});
+
 test('stylelint для npm включает legacy-peer-deps', async () => {
   const cwd = await createProject({ name: 'legacy', type: 'module' });
 

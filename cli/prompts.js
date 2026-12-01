@@ -34,7 +34,7 @@ const askPlugins = async (packageIds, index, result) => {
     initialValues: getRecommendedPlugins(packageInfo),
     message: `Плагины ${packageInfo.title}`,
     options: packageInfo.plugins.map((plugin) => ({
-      hint: plugin.recommended ? `рекомендуется · ${plugin.hint}` : plugin.hint,
+      hint: plugin.hint,
       label: plugin.id,
       value: plugin.id,
     })),

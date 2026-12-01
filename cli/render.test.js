@@ -2,7 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { PACKAGES } from './catalog.js';
-import { getRecommendedPlugins, renderConfig } from './render.js';
+import {
+  dropSupersededPlugins,
+  getRecommendedPlugins,
+  renderConfig,
+} from './render.js';
 
 const getPackage = (id) => PACKAGES.find((pkg) => pkg.id === id);
 
@@ -78,4 +82,30 @@ test('рекомендуемые наборы не пустые', () => {
   assert.equal(getRecommendedPlugins(getPackage('eslint')).length, 13);
   assert.equal(getRecommendedPlugins(getPackage('prettier')).length, 5);
   assert.equal(getRecommendedPlugins(getPackage('stylelint')).length, 16);
+});
+
+test('typescriptTypeChecked заменяет typescript', () => {
+  const packageInfo = getPackage('eslint');
+
+  assert.deepEqual(
+    dropSupersededPlugins(packageInfo, [
+      'typescript',
+      'typescriptTypeChecked',
+      'vue',
+    ]),
+    {
+      ids: ['typescriptTypeChecked', 'vue'],
+      replaced: [{ by: 'typescriptTypeChecked', id: 'typescript' }],
+    },
+  );
+
+  assert.deepEqual(dropSupersededPlugins(packageInfo, ['typescript', 'vue']), {
+    ids: ['typescript', 'vue'],
+    replaced: [],
+  });
+
+  assert.deepEqual(dropSupersededPlugins(packageInfo, []), {
+    ids: [],
+    replaced: [],
+  });
 });

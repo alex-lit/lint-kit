@@ -5,7 +5,12 @@
  * которые установщик предлагает пользователю.
  */
 
-/** Плагины ESLint в порядке подключения; `prettier` всегда последний. */
+/**
+ * Плагины ESLint в порядке подключения; `prettier` всегда последний.
+ *
+ * `excludedBy` перечисляет плагины, которые заменяют этот: если выбран
+ * заменяющий, этот отбрасывается установщиком.
+ */
 const ESLINT_PLUGINS = [
   { hint: 'Упрощает логические выражения', id: 'deMorgan' },
   { hint: 'Базовые правила JavaScript', id: 'javascript', recommended: true },
@@ -27,8 +32,16 @@ const ESLINT_PLUGINS = [
     id: 'tailwindcss',
   },
   { hint: 'Правила TanStack Query', id: 'tanstackQuery' },
-  { hint: 'Правила TypeScript', id: 'typescript', recommended: true },
-  { hint: 'TypeScript с анализом типов', id: 'typescriptTypeChecked' },
+  {
+    excludedBy: ['typescriptTypeChecked'],
+    hint: 'Правила TypeScript',
+    id: 'typescript',
+    recommended: true,
+  },
+  {
+    hint: 'TypeScript с анализом типов, вместо typescript',
+    id: 'typescriptTypeChecked',
+  },
   { hint: 'Правила unicorn', id: 'unicorn', recommended: true },
   { hint: 'Правила UnoCSS', id: 'unocss' },
   { hint: 'Правила Vitest', id: 'vitest' },
