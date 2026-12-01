@@ -8,18 +8,11 @@ import {
   multiselect,
   note,
   outro,
-  select,
 } from '@clack/prompts';
 import process from 'node:process';
 
 import { PACKAGES } from './catalog.js';
 import { getRecommendedPlugins } from './render.js';
-
-const PLUGIN_MODES = [
-  { label: 'Рекомендуемый набор', value: 'recommended' },
-  { label: 'Выбрать вручную', value: 'manual' },
-  { label: 'Только базовые правила', value: 'none' },
-];
 
 const onCancel = () => {
   cancel('Установка отменена.');
@@ -37,51 +30,26 @@ const askPlugins = async (packageIds, index, result) => {
     return askPlugins(packageIds, index + 1, result);
   }
 
-  const recommended = getRecommendedPlugins(packageInfo);
-
-  const mode = await select({
-    initialValue: 'recommended',
+  const selected = await multiselect({
+    initialValues: getRecommendedPlugins(packageInfo),
     message: `Плагины ${packageInfo.title}`,
-    options: PLUGIN_MODES,
+    options: packageInfo.plugins.map((plugin) => ({
+      hint: plugin.recommended ? `рекомендуется · ${plugin.hint}` : plugin.hint,
+      label: plugin.id,
+      value: plugin.id,
+    })),
+    required: false,
   });
 
-  if (isCancel(mode)) {
+  if (isCancel(selected)) {
     onCancel();
 
     return;
   }
 
-  if (mode === 'none') {
-    return askPlugins(packageIds, index + 1, { ...result, [packageId]: [] });
-  }
-
-  if (mode === 'manual') {
-    const manual = await multiselect({
-      initialValues: recommended,
-      message: `Плагины ${packageInfo.title}`,
-      options: packageInfo.plugins.map((plugin) => ({
-        hint: plugin.hint,
-        label: plugin.id,
-        value: plugin.id,
-      })),
-      required: false,
-    });
-
-    if (isCancel(manual)) {
-      onCancel();
-
-      return;
-    }
-
-    return askPlugins(packageIds, index + 1, {
-      ...result,
-      [packageId]: manual,
-    });
-  }
-
   return askPlugins(packageIds, index + 1, {
     ...result,
-    [packageId]: recommended,
+    [packageId]: selected,
   });
 };
 
@@ -118,6 +86,17 @@ export const collectSelection = async ({ packageIds }) => {
     onCancel();
 
     return;
+  }
+
+  const hasPlugins = PACKAGES.some(
+    (pkg) => selected.includes(pkg.id) && pkg.plugins.length > 0,
+  );
+
+  if (hasPlugins) {
+    note(
+      'Enter - рекомендуемый набор, пробел - переключить, без галочек - только базовые правила.',
+      'Плагины',
+    );
   }
 
   const plugins = await askPlugins(selected, 0, {});
