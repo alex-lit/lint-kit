@@ -15,10 +15,8 @@ JSON и утилит Tailwind CSS. Вместо того чтобы подклю
 
 ## Содержание
 
-- [Установка](#установка)
 - [Быстрый старт](#быстрый-старт)
-- [До и после](#до-и-после)
-- [Пример скриптов для package.json](#пример-скриптов-для-packagejson)
+- [Ручная установка](#ручная-установка)
 - [Настройка](#настройка)
   - [Настройки конкретного плагина](#настройки-конкретного-плагина)
   - [Общие настройки Prettier](#общие-настройки-prettier)
@@ -33,19 +31,28 @@ JSON и утилит Tailwind CSS. Вместо того чтобы подклю
 - [Миграция с v23](#миграция-с-v23)
 - [Известные проблемы](#известные-проблемы)
 
-## Установка
+## Быстрый старт
+
+Рекомендуемый способ - установщик Lint Kit:
+
+```bash
+npx @alexlit/lint-kit --only prettier
+```
+
+Он установит `@alexlit/config-prettier`, создаст `prettier.config.js` с
+рекомендуемым набором плагинов и добавит скрипт `lint:format` в `package.json`.
+Если конфиг уже существует, рядом появится `prettier.config.js.example`.
+
+Плагины установщик предложит списком, где рекомендуемый набор уже отмечен -
+оставьте как есть или поправьте.
+
+## Ручная установка
+
+Если нужен полный контроль над версиями и конфигами:
 
 ```bash
 npm i @alexlit/config-prettier -D
 ```
-
-Или интерактивно, вместе с остальными пакетами:
-
-```bash
-npx @alexlit/lint-kit
-```
-
-## Быстрый старт
 
 ```js
 // prettier.config.js
@@ -56,80 +63,13 @@ export default defineConfig({
 });
 ```
 
-## До и после
-
-![Prettier приводит Vue-компонент с TypeScript и Tailwind CSS к единому стилю](https://raw.githubusercontent.com/alex-lit/lint-kit/master/packages/config-prettier/docs/before-after.gif)
-
-До:
-
-<!-- prettier-ignore -->
-```vue
-<script setup lang="ts">
-import { computed } from "vue";
-interface Props{title:string;count?:number;items:string[]}
-const props=defineProps<Props>();const total=computed(()=>props.count??0);
-const format=(value:number):string=>`${value} items`;
-</script>
-
-<template>
-  <div class="p-4 bg-white flex items-center justify-between rounded-lg shadow">
-    <h2 class="text-lg text-gray-900 font-semibold">{{ props.title }}</h2>
-    <span class="text-gray-500 text-sm">{{ format(total) }}</span>
-    <ul class="mt-2 space-y-1"><li v-for="item in items" :key="item"
-      class="text-sm text-gray-700">{{ item }}</li></ul>
-  </div>
-</template>
-
-<style scoped>
-.card{@apply p-4 bg-white flex items-center rounded-lg;}
-</style>
-```
-
-После `prettier --write`:
-
-<!-- prettier-ignore -->
-```vue
-<script setup lang="ts">
-  import { computed } from 'vue';
-  interface Props {
-    title: string;
-    count?: number;
-    items: string[];
-  }
-  const props = defineProps<Props>();
-  const total = computed(() => props.count ?? 0);
-  const format = (value: number): string => `${value} items`;
-</script>
-
-<template>
-  <div class="p-4 bg-white flex items-center justify-between rounded-lg shadow">
-    <h2 class="text-lg text-gray-900 font-semibold">{{ props.title }}</h2>
-    <span class="text-gray-500 text-sm">{{ format(total) }}</span>
-    <ul class="mt-2 space-y-1">
-      <li
-        v-for="item in items"
-        :key="item"
-        class="text-sm text-gray-700"
-      >
-        {{ item }}
-      </li>
-    </ul>
-  </div>
-</template>
-
-<style scoped>
-  .card {
-    @apply flex items-center rounded-lg bg-white p-4;
-  }
-</style>
-```
-
 `--write` форматирует `<script setup lang="ts">`, шаблон и стили, приводит
 кавычки к одинарным, разбивает длинные атрибуты и сортирует классы в `@apply`.
 Классы в разметке Prettier не трогает: по задумке конфигурации их сортирует
 `eslint-plugin-better-tailwindcss` в ESLint.
 
-## Пример скриптов для package.json
+Установщик добавляет скрипт в `package.json` автоматически; при ручной установке
+добавьте его сами:
 
 ```json
 { "scripts": { "lint:format": "prettier . --check --write" } }

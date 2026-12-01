@@ -7,127 +7,51 @@
 Набор пакетов с конфигурациями для линтинга и форматирования кода Vue +
 TypeScript проектов.
 
-## До и после
+## Быстрый старт
 
-![ESLint, Stylelint и Prettier приводят Vue-компонент к единому виду](https://raw.githubusercontent.com/alex-lit/lint-kit/master/docs/before-after.gif)
+Рекомендуемый способ установки - интерактивный установщик. Запустите его в корне
+проекта:
 
-До:
-
-<!-- prettier-ignore -->
-```vue
-<script setup lang="ts">
-import { computed } from "vue";
-interface UserCardProps{
-  title:string;count?:number;items:string[];
-}
-const {title,count=0,items}=defineProps<UserCardProps>();
-const label=computed(()=>`${title} (${count})`);
-const first=computed(()=>items.find((item)=>item.length>3));
-</script>
-
-<template>
-  <article class="user-card p-4 bg-white flex flex-col gap-2 rounded-lg shadow
-    hover:shadow-lg dark:bg-gray-900 sm:flex-row sm:items-center">
-    <h2 class="text-lg font-semibold">{{ label }}</h2>
-    <p class="text-sm text-gray-500">{{ first }}</p>
-    <ul class="flex gap-2">
-      <li v-for="item in items" :key="item" class="px-2 py-2 text-xs bg-gray-100 rounded">{{ item }}</li>
-    </ul>
-  </article>
-</template>
-
-<style lang="postcss" scoped>
-@custom-media --tablet (width >= 768px);
-
-.user-card {
-  display: flex;
-  width: 100%;
-  padding: 16px;
-  color: #FF0000;
-
-  &:hover { color: #00FF00; }
-
-  @media (--tablet) {
-    padding: 24px;
-  }
-}
-
-.user-card__title {
-  font-weight: 700;
-  @apply text-gray-900 text-lg;
-}
-</style>
+```bash
+npx @alexlit/lint-kit
 ```
 
-После `stylelint --fix`, `prettier --write` и `eslint --fix`:
+Установщик спросит, какие линтеры подключить и какие плагины включить, поставит
+выбранные пакеты, создаст конфиги, добавит скрипты в `package.json` и настроит
+git-хуки.
 
-<!-- prettier-ignore -->
-```vue
-<script setup lang="ts">
-  import { computed } from 'vue';
+Требования: Node.js >= 22.22.2 и ESM-проект (`"type": "module"` в
+`package.json`).
 
-  interface UserCardProps {
-    count?: number;
-    items: string[];
-    title: string;
-  }
+### Один пакет
 
-  const { count = 0, items, title } = defineProps<UserCardProps>();
-  const label = computed(() => `${title} (${count})`);
-  const first = computed(() => items.find((item) => item.length > 3));
-</script>
+Можно поставить только нужный линтер. Идентификатор пакета - первая колонка
+таблицы [«Пакеты»](#пакеты), пример:
 
-<template>
-  <article
-    :class="`
-      user-card flex flex-col gap-2 rounded-lg bg-white p-4 shadow-sm
-      hover:shadow-lg
-      sm:flex-row sm:items-center
-      dark:bg-gray-900
-    `"
-  >
-    <h2 class="text-lg font-semibold">{{ label }}</h2>
-
-    <p class="text-sm text-gray-500">{{ first }}</p>
-
-    <ul class="flex gap-2">
-      <li
-        v-for="item in items"
-        :key="item"
-        class="rounded-sm bg-gray-100 p-2 text-xs"
-      >
-        {{ item }}
-      </li>
-    </ul>
-  </article>
-</template>
-
-<style lang="postcss" scoped>
-  @custom-media --tablet (width >= 768px);
-
-  .user-card {
-    color: rgb(255 0 0);
-    display: flex;
-    inline-size: 100%;
-    padding: 16px;
-
-    @media (--tablet) {
-      padding: 24px;
-    }
-
-    &:hover,
-    &:focus {
-      color: rgb(0 255 0);
-    }
-  }
-
-  .user-card__title {
-    @apply text-lg text-gray-900;
-
-    font-weight: 700;
-  }
-</style>
+```bash
+npx @alexlit/lint-kit --only eslint
 ```
+
+Установщик спросит только плагины выбранного пакета; рекомендуемый набор уже
+отмечен в списке - оставьте как есть или поправьте. Несколько пакетов - через
+запятую: `--only eslint,prettier`.
+
+### Что делает установщик
+
+- ставит только выбранные пакеты (`@alexlit/config-eslint` и т.д.) в
+  `devDependencies`;
+- создаёт рабочие конфиги, если файла ещё нет;
+- если конфиг уже существует, создаёт рядом файл с суффиксом `.example`
+  (`eslint.config.js.example`) и не трогает ваш - перенесите нужные настройки
+  вручную;
+- добавляет недостающие npm-скрипты (`lint:es`, `lint:format`, ...) и
+  `simple-git-hooks` в `package.json`;
+- устанавливает git-хуки через `simple-git-hooks`.
+
+Для npm при выборе Stylelint установщик добавляет `--legacy-peer-deps` в команду
+установки и строку `legacy-peer-deps=true` в `.npmrc` проекта: часть
+stylelint-плагинов пока объявляет несовместимые peer-диапазоны. Запись `.npmrc`
+можно отключить флагом `--no-npmrc`.
 
 ## Пакеты
 
@@ -141,60 +65,33 @@ const first=computed(()=>items.find((item)=>item.length>3));
 | [prettier](packages/config-prettier/README.md)         | Форматирование кода                |
 | [stylelint](packages/config-stylelint/README.md)       | Линтинг CSS                        |
 
-## Быстрый старт
-
-Интерактивный установщик спросит, какие линтеры подключить и какие плагины
-включить, установит выбранные пакеты, создаст конфиги и настроит git-хуки:
-
-```bash
-npx @alexlit/lint-kit
-```
-
-Требования: Node.js >= 22.22.2 и ESM-проект (`"type": "module"` в
-`package.json`).
-
-Что делает установщик:
-
-- ставит только выбранные пакеты (`@alexlit/config-eslint` и т.д.) в
-  `devDependencies`;
-- создаёт рабочие конфиги, если файла ещё нет;
-- если конфиг уже существует, создаёт рядом файл с суффиксом `.example`
-  (`eslint.config.example.js`) и не трогает ваш - перенесите нужные настройки
-  вручную;
-- добавляет недостающие npm-скрипты (`lint:es`, `lint:format`, ...) и
-  `simple-git-hooks` в `package.json`;
-- устанавливает git-хуки через `simple-git-hooks`.
-
-Для npm при выборе Stylelint установщик добавляет `--legacy-peer-deps` в команду
-установки и строку `legacy-peer-deps=true` в `.npmrc` проекта: часть
-stylelint-плагинов пока объявляет несовместимые peer-диапазоны. Запись `.npmrc`
-можно отключить флагом `--no-npmrc`.
-
-Полезные флаги:
+## Флаги
 
 | Флаг                          | Назначение                                  |
 | :---------------------------- | :------------------------------------------ |
-| `--yes`, `-y`                 | Все пакеты с рекомендуемыми плагинами       |
-| `--only eslint,prettier`      | Только указанные пакеты                     |
-| `--skip hooks`                | Исключить пакеты                            |
-| `--plugins eslint=javascript` | Свой набор плагинов пакета                  |
-| `--pm pnpm`                   | Пакетный менеджер: npm, pnpm, yarn, bun     |
 | `--dry-run`                   | Показать план и ничего не менять            |
+| `--example`                   | Всегда создавать `<файл>.example`           |
 | `--force`                     | Перезаписать конфиги, сохранив копии `.bak` |
-| `--example`                   | Всегда создавать `*.example`                |
 | `--no-install`                | Не устанавливать пакеты                     |
 | `--no-npmrc`                  | Не менять `.npmrc`                          |
 | `--no-scripts`                | Не менять `package.json`                    |
+| `--only eslint,prettier`      | Только указанные пакеты                     |
+| `--plugins eslint=javascript` | Свой набор плагинов пакета                  |
+| `--pm pnpm`                   | Пакетный менеджер: npm, pnpm, yarn, bun     |
+| `--skip hooks`                | Исключить пакеты                            |
+| `--yes`, `-y`                 | Все пакеты с рекомендуемыми плагинами       |
 
 Полная справка: `npx @alexlit/lint-kit --help`.
 
-## Установка по отдельности
+## Ручная установка
 
-Рекомендуется устанавливать необходимые пакеты по отдельности, если нужен ручной
-контроль над версиями и конфигами. Инструкции по настройке каждого пакета
-приведены в его README (см. ссылки в разделе [«Пакеты»](#пакеты)).
+Обычно этот способ не нужен: установщик сам ставит пакеты и создаёт конфиги. Он
+пригодится, если нужен полный контроль над версиями и конфигами.
 
 ```bash
-# установка необходимого пакета
-npm install --save-dev @alexlit/config-<PACKAGE_NAME>
+# установка необходимых пакетов
+npm i -D @alexlit/config-eslint @alexlit/config-prettier
 ```
+
+Инструкции по настройке каждого пакета приведены в его README (см. ссылки в
+разделе [«Пакеты»](#пакеты)).

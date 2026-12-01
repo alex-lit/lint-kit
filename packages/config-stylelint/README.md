@@ -15,10 +15,8 @@ Vue-файлов: настроенные правила из популярны�
 
 ## Содержание
 
-- [Установка](#установка)
 - [Быстрый старт](#быстрый-старт)
-- [До и после](#до-и-после)
-- [Пример скриптов для package.json](#пример-скриптов-для-packagejson)
+- [Ручная установка](#ручная-установка)
 - [Настройка](#настройка)
   - [Правила конкретной проверки](#правила-конкретной-проверки)
   - [Правила для отдельных файлов](#правила-для-отдельных-файлов)
@@ -31,19 +29,28 @@ Vue-файлов: настроенные правила из популярны�
 - [Разработка](#разработка)
 - [Полезные ссылки](#полезные-ссылки)
 
-## Установка
+## Быстрый старт
+
+Рекомендуемый способ - установщик Lint Kit:
+
+```bash
+npx @alexlit/lint-kit --only stylelint
+```
+
+Он установит `@alexlit/config-stylelint`, создаст `stylelint.config.js` с
+рекомендуемым набором плагинов и добавит скрипт `lint:css` в `package.json`.
+Если конфиг уже существует, рядом появится `stylelint.config.js.example`.
+
+Плагины установщик предложит списком, где рекомендуемый набор уже отмечен -
+оставьте как есть или поправьте.
+
+## Ручная установка
+
+Если нужен полный контроль над версиями и конфигами:
 
 ```bash
 npm i @alexlit/config-stylelint -D
 ```
-
-Или интерактивно, вместе с остальными пакетами:
-
-```bash
-npx @alexlit/lint-kit
-```
-
-## Быстрый старт
 
 ```js
 // stylelint.config.js
@@ -52,96 +59,6 @@ import { defineConfig, plugins } from '@alexlit/config-stylelint';
 export default defineConfig({
   plugins: [plugins.scss(), plugins.vue(), plugins.prettier()],
 });
-```
-
-## До и после
-
-![Stylelint находит ошибки в SCSS и исправляет их командой --fix](https://raw.githubusercontent.com/alex-lit/lint-kit/master/packages/config-stylelint/docs/before-after.gif)
-
-До:
-
-```text
-@custom-media   --mobile   (width < 600px);
-@custom-media --reduce-motion (prefers-reduced-motion:reduce);
-
-.card{ padding:var(--card-gap);
-    --color-brand:#FF0000;
-
-    @media (--mobile){padding:calc(var(--card-gap)/2);}
-  --card-gap:16px; display:block;
-  &__title{text-transform:uppercase;font-weight:bold;}
-      --card-bg:#FFFFFF;
-
-
-
-       border-radius:var(--card-radius);
-        --card-radius:12px;
-  color:var(--color-brand);
-  --color-brand-hover:#00FF00;
-      background-color:var(--card-bg);
-  transition:color .2s;
-      &--wide{padding:calc(var(--card-gap)*2);}
-  &:hover{color:var(--color-brand-hover);}
-  @media (--reduce-motion){transition:none;}
-}
-```
-
-После `stylelint --fix`:
-
-```scss
-@custom-media --mobile (width < 600px);
-@custom-media --reduce-motion (prefers-reduced-motion: reduce);
-
-.card {
-  --card-bg: rgb(255 255 255);
-  --card-gap: 16px;
-  --card-radius: 12px;
-  --color-brand: rgb(255 0 0);
-  --color-brand-hover: rgb(0 255 0);
-
-  background-color: var(--card-bg);
-  border-radius: var(--card-radius);
-  color: var(--color-brand);
-  display: block;
-  padding: var(--card-gap);
-  transition: color 0.2s;
-
-  @media (--mobile) {
-    padding: calc(var(--card-gap) / 2);
-  }
-
-  @media (--reduce-motion) {
-    transition: none;
-  }
-
-  &:hover,
-  &:focus {
-    color: var(--color-brand-hover);
-  }
-
-  &--wide {
-    padding: calc(var(--card-gap) * 2);
-  }
-
-  &__title {
-    font-weight: bold;
-    text-transform: uppercase;
-  }
-}
-```
-
-`--fix` сортирует CSS-переменные и свойства, приводит цвета к `rgb`, дополняет
-`:hover` до `:hover, :focus` и переносит вложенные медиазапросы наверх. Проверки
-БЭМ, логических свойств и кастомных медиа-запросов требуют ручной правки.
-
-## Пример скриптов для package.json
-
-```json
-{
-  "scripts": {
-    "lint:css": "stylelint '**/*.{css,scss,sass,pcss,vue}' --fix --ignore-path .gitignore"
-  }
-}
 ```
 
 Каждый вызов `plugins.*()` - отдельная проверка. Добавьте только то, что нужно
@@ -175,6 +92,17 @@ export default defineConfig({
     plugins.prettier(),
   ],
 });
+```
+
+Установщик добавляет скрипт в `package.json` автоматически; при ручной установке
+добавьте его сами:
+
+```json
+{
+  "scripts": {
+    "lint:css": "stylelint '**/*.{css,scss,sass,pcss,vue}' --fix --ignore-path .gitignore"
+  }
+}
 ```
 
 ## Настройка

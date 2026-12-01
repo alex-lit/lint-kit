@@ -53,24 +53,7 @@ const askPlugins = async (packageIds, index, result) => {
   });
 };
 
-/**
- * Спросить пакеты и плагины.
- *
- * @param {object} options - Параметры
- * @param {string[]} options.packageIds - Пакеты, отмеченные по умолчанию
- *
- * @returns {Promise<{ packageIds: string[]; plugins: object } | undefined>}
- *   Выбор
- */
-export const collectSelection = async ({ packageIds }) => {
-  if (!process.stdin.isTTY) {
-    throw new Error(
-      'Интерактивный режим недоступен без TTY. Используйте --yes или --only.',
-    );
-  }
-
-  intro('Lint Kit');
-
+const askPackages = async (packageIds) => {
   const selected = await multiselect({
     initialValues: packageIds,
     message: 'Какие линтеры подключить?',
@@ -85,6 +68,39 @@ export const collectSelection = async ({ packageIds }) => {
   if (isCancel(selected)) {
     onCancel();
 
+    return;
+  }
+
+  return selected;
+};
+
+/**
+ * Спросить пакеты и плагины.
+ *
+ * @param {object} options - Параметры
+ * @param {string[]} options.packageIds - Пакеты, отмеченные по умолчанию
+ * @param {boolean} [options.skipPackagePrompt] - Не спрашивать набор пакетов
+ *
+ * @returns {Promise<{ packageIds: string[]; plugins: object } | undefined>}
+ *   Выбор
+ */
+export const collectSelection = async ({
+  packageIds,
+  skipPackagePrompt = false,
+}) => {
+  if (!process.stdin.isTTY) {
+    throw new Error(
+      'Интерактивный режим недоступен без TTY. Используйте --yes или --only.',
+    );
+  }
+
+  intro('Lint Kit');
+
+  const selected = skipPackagePrompt
+    ? packageIds
+    : await askPackages(packageIds);
+
+  if (selected === undefined) {
     return;
   }
 

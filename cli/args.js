@@ -46,7 +46,7 @@ export const HELP_TEXT = `Lint Kit - интерактивная установк
 
 Примеры:
   npx @alexlit/lint-kit
-  npx @alexlit/lint-kit --yes --only eslint,prettier
+  npx @alexlit/lint-kit --only eslint,prettier
   npx @alexlit/lint-kit --yes --plugins eslint=javascript,vue
 `;
 

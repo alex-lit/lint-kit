@@ -254,7 +254,10 @@ const resolveSelection = async ({ defaultPackageIds, flags }) => {
     };
   }
 
-  const collected = await collectSelection({ packageIds: defaultPackageIds });
+  const collected = await collectSelection({
+    packageIds: defaultPackageIds,
+    skipPackagePrompt: flags.only.length > 0,
+  });
 
   if (collected === undefined) {
     return;
