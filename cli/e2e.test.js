@@ -104,7 +104,7 @@ test('при коллизии создаётся .example', async () => {
 
   const files = await readdir(cwd);
 
-  assert.ok(files.includes('eslint.config.example.js'));
+  assert.ok(files.includes('eslint.config.js.example'));
   assert.ok(!files.includes('eslint.config.js'));
 
   await rm(cwd, { force: true, recursive: true });
@@ -264,7 +264,7 @@ test('--only работает без TTY', async () => {
 
   const output = runCli(['--only', 'eslint', '--no-install', '--dry-run'], cwd);
 
-  assert.match(output, /ESLint: 13 плагинов/);
+  assert.match(output, /ESLint: 14 плагинов/);
   assert.deepEqual(await readdir(cwd), ['package.json']);
 
   await rm(cwd, { force: true, recursive: true });

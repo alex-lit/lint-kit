@@ -27,13 +27,7 @@ export const isFileExists = async (file) => {
  *
  * @returns {string} Имя с суффиксом `.example`
  */
-export const getExampleName = (file) => {
-  const extension = path.extname(file);
-
-  return extension
-    ? `${file.slice(0, -extension.length)}.example${extension}`
-    : `${file}.example`;
-};
+export const getExampleName = (file) => `${file}.example`;
 
 const writeExample = async ({ content, cwd, file, force }) => {
   const exampleFile = getExampleName(file);

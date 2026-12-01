@@ -79,9 +79,9 @@ test('JSON-конфиги корректны', () => {
 });
 
 test('рекомендуемые наборы не пустые', () => {
-  assert.equal(getRecommendedPlugins(getPackage('eslint')).length, 13);
-  assert.equal(getRecommendedPlugins(getPackage('prettier')).length, 5);
-  assert.equal(getRecommendedPlugins(getPackage('stylelint')).length, 16);
+  assert.equal(getRecommendedPlugins(getPackage('eslint')).length, 14);
+  assert.equal(getRecommendedPlugins(getPackage('prettier')).length, 6);
+  assert.equal(getRecommendedPlugins(getPackage('stylelint')).length, 13);
 });
 
 test('typescriptTypeChecked заменяет typescript', () => {

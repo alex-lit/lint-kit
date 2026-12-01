@@ -9,11 +9,11 @@ import { getExampleName, writeConfigFile } from './write.js';
 const createTempDirectory = () =>
   mkdtemp(path.join(tmpdir(), 'lint-kit-write-'));
 
-test('getExampleName вставляет суффикс перед расширением', () => {
-  assert.equal(getExampleName('eslint.config.js'), 'eslint.config.example.js');
+test('getExampleName добавляет суффикс .example в конец', () => {
+  assert.equal(getExampleName('eslint.config.js'), 'eslint.config.js.example');
   assert.equal(
     getExampleName('.markdownlint.json'),
-    '.markdownlint.example.json',
+    '.markdownlint.json.example',
   );
 });
 
@@ -52,7 +52,7 @@ test('writeConfigFile при коллизии создаёт .example', async ()
 
   assert.deepEqual(result, {
     action: 'example',
-    file: 'eslint.config.example.js',
+    file: 'eslint.config.js.example',
   });
 
   await rm(cwd, { force: true, recursive: true });
@@ -127,7 +127,7 @@ test('writeConfigFile не перезаписывает существующий
   const cwd = await createTempDirectory();
 
   await writeFile(
-    path.join(cwd, 'eslint.config.example.js'),
+    path.join(cwd, 'eslint.config.js.example'),
     '// мой пример\n',
   );
 
@@ -159,7 +159,7 @@ test('writeConfigFile с example всегда пишет .example', async () => 
 
   assert.deepEqual(result, {
     action: 'example',
-    file: 'eslint.config.example.js',
+    file: 'eslint.config.js.example',
   });
 
   await rm(cwd, { force: true, recursive: true });
