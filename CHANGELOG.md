@@ -1,4 +1,21 @@
 
+## v225.1.0
+
+[compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@225.0.4...v225.1.0)
+
+### 📖 Documentation
+
+- Переработать README и убрать примеры «до и после» ([29fbfe4e](https://github.com/alex-lit/lint-kit/commit/29fbfe4e))
+- Переработать README пакетов и убрать разделы о миграции ([07f98fb4](https://github.com/alex-lit/lint-kit/commit/07f98fb4))
+
+### 🏡 Chore
+
+- **@alexlit/config-eslint:** Bump version ([7721a3f8](https://github.com/alex-lit/lint-kit/commit/7721a3f8))
+
+### ❤️ Contributors
+
+- Alexey Litovchenko ([@alex-lit](https://github.com/alex-lit))
+
 ## v225.0.4
 
 [compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@225.0.3...v225.0.4)
