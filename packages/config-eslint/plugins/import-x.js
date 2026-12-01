@@ -74,5 +74,10 @@ export const importX = (config = []) =>
       },
     },
 
+    {
+      files: ['**/bin/*'],
+      rules: { 'import-x/no-useless-path-segments': 'off' },
+    },
+
     config,
   ]);
