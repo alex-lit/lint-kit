@@ -4,8 +4,7 @@
 [![downloads](https://npmx.dev/api/registry/badge/downloads/@alexlit/config-hooks)](https://npmx.dev/package/@alexlit/config-hooks)
 [![license](https://npmx.dev/api/registry/badge/license/@alexlit/config-hooks)](LICENSE)
 
-Готовые конфигурации для git-хуков проекта - три инструмента, которые вместе
-следят за качеством коммитов:
+Готовые конфигурации для git-хуков проекта:
 
 - **commitlint** - проверяет, что сообщение коммита написано по
   [Conventional Commits](https://www.conventionalcommits.org/) (`fix: ...`,
@@ -17,16 +16,13 @@
 ## Содержание
 
 - [Быстрый старт](#быстрый-старт)
-- [Ручная установка](#ручная-установка)
-- [Подключение](#подключение)
-  - [1. commitlint](#1-commitlint)
-  - [2. lint-staged](#2-lint-staged)
-  - [3. simple-git-hooks](#3-simple-git-hooks)
 - [Настройка lint-staged](#настройка-lint-staged)
   - [Линтеры](#линтеры)
   - [Свои правила](#свои-правила)
-- [Миграция v10 → v11](#миграция-v10--v11)
-- [Миграция v9 → v10](#миграция-v9--v10)
+- [Ручная установка](#ручная-установка)
+  - [1. commitlint](#1-commitlint)
+  - [2. lint-staged](#2-lint-staged)
+  - [3. simple-git-hooks](#3-simple-git-hooks)
 - [Полезные ссылки](#полезные-ссылки)
 
 ## Быстрый старт
@@ -40,64 +36,6 @@ npx @alexlit/lint-kit --only hooks
 Он установит `@alexlit/config-hooks`, создаст `commitlint.config.js` и
 `lint-staged.config.js`, добавит в `package.json` скрипт `prepare` и настройку
 `simple-git-hooks`, а затем установит хуки.
-
-## Ручная установка
-
-Если нужен полный контроль над версиями и конфигами:
-
-```bash
-npm i @alexlit/config-hooks -D
-```
-
-## Подключение
-
-Если ставите пакет вручную, подключите его сами:
-
-### 1. commitlint
-
-```js
-// commitlint.config.js
-export default { extends: ['@alexlit/config-hooks/commitlint'] };
-```
-
-Коммит с сообщением не по Conventional Commits будет отклонён.
-
-### 2. lint-staged
-
-```js
-// lint-staged.config.js
-import { defineConfig } from '@alexlit/config-hooks';
-
-export default defineConfig();
-```
-
-`defineConfig()` возвращает готовую карту «тип файла → команды»: при
-`git commit` к изменённым файлам применяются только подходящие линтеры
-(например, `.vue` - eslint + stylelint + prettier, `.md` - prettier +
-markdownlint). Ниже - [настройка](#настройка-lint-staged).
-
-### 3. simple-git-hooks
-
-Пропишите хуки в `package.json` и установите их:
-
-```json
-// package.json
-{
-  "scripts": { "prepare": "simple-git-hooks" },
-  "simple-git-hooks": {
-    "commit-msg": "npx commitlint --edit",
-    "pre-commit": "npx lint-staged"
-  }
-}
-```
-
-```bash
-git config --unset core.hooksPath || true
-rm -rf .git/hooks/*
-npx simple-git-hooks
-```
-
-Скрипт `prepare` установит хуки автоматически после `npm install`.
 
 ## Настройка lint-staged
 
@@ -143,28 +81,62 @@ export default defineConfig({
 });
 ```
 
-## Миграция v10 → v11
+## Ручная установка
 
-v11 - breaking-релиз: два позиционных аргумента заменены одним объектом.
+Если не хотите использовать установщик:
 
-| v10                             | v11                                 |
-| ------------------------------- | ----------------------------------- |
-| `defineConfig()`                | `defineConfig()`                    |
-| `defineConfig(plugins)`         | `defineConfig({ plugins })`         |
-| `defineConfig(plugins, config)` | `defineConfig({ plugins, config })` |
+```bash
+npm i @alexlit/config-hooks -D
+```
 
-## Миграция v9 → v10
+Дальше подключите пакет вручную.
 
-v10 - breaking-релиз: функция переименована для консистентности с остальными
-пакетами `@alexlit/config-*` (`defineConfig` в `config-prettier`,
-`config-stylelint`).
+### 1. commitlint
 
-| v9                             | v10                  |
-| ------------------------------ | -------------------- |
-| `createLintStagedConfig()`     | `defineConfig()`     |
-| `createLintStagedConfig(a, b)` | `defineConfig(a, b)` |
+```js
+// commitlint.config.js
+export default { extends: ['@alexlit/config-hooks/commitlint'] };
+```
 
-Аргументы и их поведение не изменились - достаточно заменить имя функции.
+Коммит с сообщением не по Conventional Commits будет отклонён.
+
+### 2. lint-staged
+
+```js
+// lint-staged.config.js
+import { defineConfig } from '@alexlit/config-hooks';
+
+export default defineConfig();
+```
+
+`defineConfig()` возвращает готовую карту «тип файла → команды»: при
+`git commit` к изменённым файлам применяются только подходящие линтеры
+(например, `.vue` - eslint + stylelint + prettier, `.md` - prettier +
+markdownlint). Настройка описана выше, в разделе
+[«Настройка lint-staged»](#настройка-lint-staged).
+
+### 3. simple-git-hooks
+
+Пропишите хуки в `package.json` и установите их:
+
+```json
+// package.json
+{
+  "scripts": { "prepare": "simple-git-hooks" },
+  "simple-git-hooks": {
+    "commit-msg": "npx commitlint --edit",
+    "pre-commit": "npx lint-staged"
+  }
+}
+```
+
+```bash
+git config --unset core.hooksPath || true
+rm -rf .git/hooks/*
+npx simple-git-hooks
+```
+
+Скрипт `prepare` установит хуки автоматически после `npm install`.
 
 ## Полезные ссылки
 

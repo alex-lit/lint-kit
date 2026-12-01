@@ -4,21 +4,20 @@
 [![downloads](https://npmx.dev/api/registry/badge/downloads/@alexlit/config-markdownlint)](https://npmx.dev/package/@alexlit/config-markdownlint)
 [![license](https://npmx.dev/api/registry/badge/license/@alexlit/config-markdownlint)](LICENSE)
 
-Готовый набор правил
-[markdownlint](https://github.com/DavidAnson/markdownlint) - линтера
-Markdown-файлов. Пакет подключается одной строкой через `extends`, чтобы не
-держать конфигурацию в каждом проекте отдельно: включены все правила линтера по
-умолчанию, сняты спорные ограничения (длина строки, HTML) и зафиксирован стиль
-код-блоков и списков.
+Готовый набор правил [markdownlint](https://github.com/DavidAnson/markdownlint)
+для Markdown-файлов. Пакет подключается одной строкой через `extends`: включены
+все правила линтера по умолчанию, сняты спорные ограничения (длина строки, HTML)
+и зафиксирован стиль код-блоков и списков.
 
-Формат пакета - JSON: это конвенция markdownlint-cli, которая загружает конфиги
-только в форматах JSON/YAML и не поддерживает JS-конфиги.
+Формат пакета - JSON: markdownlint-cli загружает конфиги только в JSON/YAML и не
+поддерживает JS-конфиги.
 
 ## Содержание
 
 - [Быстрый старт](#быстрый-старт)
-- [Ручная установка](#ручная-установка)
+- [Конфигурация](#конфигурация)
 - [Настройка](#настройка)
+- [Ручная установка](#ручная-установка)
 - [Полезные ссылки](#полезные-ссылки)
 
 ## Быстрый старт
@@ -34,21 +33,14 @@ npx @alexlit/lint-kit --only markdownlint
 появится `.markdownlint.json.example`. Плагинов у пакета нет, поэтому выбор
 плагинов не появится.
 
-## Ручная установка
-
-Если нужен полный контроль над версиями и конфигами:
-
-```bash
-npm i @alexlit/config-markdownlint -D
-```
+## Конфигурация
 
 ```json
 // .markdownlint.json
 { "extends": "@alexlit/config-markdownlint" }
 ```
 
-Установщик добавляет скрипт в `package.json` автоматически; при ручной установке
-добавьте его сами:
+Скрипт для `package.json` (установщик добавляет его сам):
 
 ```json
 {
@@ -63,7 +55,7 @@ npm i @alexlit/config-markdownlint -D
 ## Настройка
 
 Перечислите нужные правила в своём `.markdownlint.json` - собственные ключи
-перекрывают одноимённые правила из `extends`.
+перекрывают одноимённые правила из `extends`:
 
 ```json
 // .markdownlint.json
@@ -74,6 +66,17 @@ npm i @alexlit/config-markdownlint -D
   "ul-style": { "style": "asterisk" }
 }
 ```
+
+## Ручная установка
+
+Если не хотите использовать установщик:
+
+```bash
+npm i @alexlit/config-markdownlint -D
+```
+
+Дальше возьмите конфиг из раздела [«Конфигурация»](#конфигурация) и добавьте
+скрипт `lint:md` в `package.json`.
 
 ## Полезные ссылки
 

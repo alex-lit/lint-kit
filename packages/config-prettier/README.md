@@ -4,32 +4,19 @@
 [![downloads](https://npmx.dev/api/registry/badge/downloads/@alexlit/config-prettier)](https://npmx.dev/package/@alexlit/config-prettier)
 [![license](https://npmx.dev/api/registry/badge/license/@alexlit/config-prettier)](LICENSE)
 
-Готовая конфигурация [Prettier](https://prettier.io/) с плагинами для
-форматирования языков и форматов, которых Prettier не поддерживает из коробки
-(PHP, SQL, шаблоны, shell-скрипты и т.д.), а также расширений для сортировки
-JSON и утилит Tailwind CSS. Вместо того чтобы подключать и настраивать каждый
-плагин вручную, соберите конфигурацию из готовых модулей.
-
-Плагины модульные: по умолчанию ничего не включено - вы сами перечисляете нужные
-в `defineConfig`.
+Готовая конфигурация [Prettier](https://prettier.io/) с плагинами для PHP, SQL,
+Pug, shell-скриптов, XML и других форматов, которые Prettier не поддерживает из
+коробки. Плагины модульные: подключайте только нужные.
 
 ## Содержание
 
 - [Быстрый старт](#быстрый-старт)
-- [Ручная установка](#ручная-установка)
-- [Настройка](#настройка)
-  - [Настройки конкретного плагина](#настройки-конкретного-плагина)
-  - [Общие настройки Prettier](#общие-настройки-prettier)
-  - [Приоритет настроек](#приоритет-настроек)
-  - [Правила для отдельных файлов](#правила-для-отдельных-файлов)
+- [Конфигурация](#конфигурация)
 - [Плагины](#плагины)
   - [Tailwind CSS](#tailwind-css)
   - [Yuku](#yuku)
-- [Миграция с v26](#миграция-с-v26)
-- [Миграция с v25](#миграция-с-v25)
-- [Миграция с v24](#миграция-с-v24)
-- [Миграция с v23](#миграция-с-v23)
 - [Известные проблемы](#известные-проблемы)
+- [Ручная установка](#ручная-установка)
 
 ## Быстрый старт
 
@@ -46,13 +33,9 @@ npx @alexlit/lint-kit --only prettier
 Плагины установщик предложит списком, где рекомендуемый набор уже отмечен -
 оставьте как есть или поправьте.
 
-## Ручная установка
+## Конфигурация
 
-Если нужен полный контроль над версиями и конфигами:
-
-```bash
-npm i @alexlit/config-prettier -D
-```
+`defineConfig` собирает конфиг из базовых настроек и выбранных плагинов:
 
 ```js
 // prettier.config.js
@@ -63,51 +46,12 @@ export default defineConfig({
 });
 ```
 
-`--write` форматирует `<script setup lang="ts">`, шаблон и стили, приводит
-кавычки к одинарным, разбивает длинные атрибуты и сортирует классы в `@apply`.
-Классы в разметке Prettier не трогает: по задумке конфигурации их сортирует
-`eslint-plugin-better-tailwindcss` в ESLint.
-
-Установщик добавляет скрипт в `package.json` автоматически; при ручной установке
-добавьте его сами:
-
-```json
-{ "scripts": { "lint:format": "prettier . --check --write" } }
-```
-
-Каждый вызов `plugins.*()` - отдельный плагин. Добавьте только то, что нужно
-проекту; полный список - в разделе [Плагины](#плагины).
-
-Больше плагинов - просто допишите их в массив:
-
-```js
-// prettier.config.js
-import { defineConfig, plugins } from '@alexlit/config-prettier';
-
-export default defineConfig({
-  plugins: [
-    plugins.jsdoc(),
-    plugins.mdc(),
-    plugins.packageJson(),
-    plugins.php(),
-    plugins.pug(),
-    plugins.ruby(),
-    plugins.sh(),
-    plugins.sortJson(),
-    plugins.solidity(),
-    plugins.sql(),
-    plugins.tailwindcss(),
-    plugins.xml(),
-    // plugins.yuku(), // экспериментальный парсер JS/TS, см. раздел Yuku
-  ],
-});
-```
-
-## Настройка
-
-### Настройки конкретного плагина
-
-Чтобы переопределить настройки одного плагина, передайте объект в его вызов:
+- Каждая фабрика - отдельный плагин. Передавайте в массив только нужные, полный
+  список - в разделе [Плагины](#плагины).
+- Каждая фабрика принимает объект с настройками. Скалярные опции заменяют
+  значения плагина, а `plugins` и `overrides` дополняют дефолтные списки.
+- `options` - общие настройки Prettier. Они применяются последними и перебивают
+  настройки всех плагинов.
 
 ```js
 // prettier.config.js
@@ -116,66 +60,29 @@ import { defineConfig, plugins } from '@alexlit/config-prettier';
 export default defineConfig({
   plugins: [
     plugins.sortJson({ jsonRecursiveSort: false }),
-    plugins.xml({ xmlWhitespaceSensitivity: 'preserve' }),
-  ],
-});
-```
-
-Скалярные опции заменяют значения плагина, а `plugins` и `overrides` дополняют
-дефолтные списки. Подробнее - в разделе
-[Приоритет настроек](#приоритет-настроек).
-
-### Общие настройки Prettier
-
-Свойство `options` - общие опции Prettier. Они перебивают настройки всех
-плагинов:
-
-```js
-// prettier.config.js
-import { defineConfig, plugins } from '@alexlit/config-prettier';
-
-export default defineConfig({
-  plugins: [plugins.php()],
-  options: { printWidth: 100, singleQuote: false },
-});
-```
-
-### Приоритет настроек
-
-Настройки применяются в таком порядке:
-
-1. Базовые опции пакета.
-2. Конфиги плагинов в порядке массива `plugins`.
-3. Опции из `options`.
-
-Скалярные опции перекрывают друг друга. Коллекции `plugins` и `overrides` в
-конфигах плагинов дополняются, а не заменяются. `plugins` дедуплицируются,
-поэтому один и тот же плагин можно безопасно указать несколько раз.
-
-Для `overrides` более позднее правило выигрывает: пользовательские overrides
-идут после дефолтных и перекрывают их при совпадении `files`.
-
-### Правила для отдельных файлов
-
-`overrides` из фабрики добавляются к дефолтным. Например, чтобы форматировать
-документацию как обычный Markdown, оставив MDC для остальных файлов:
-
-```js
-// prettier.config.js
-import { defineConfig, plugins } from '@alexlit/config-prettier';
-
-export default defineConfig({
-  plugins: [
     plugins.mdc({
       overrides: [{ files: ['docs/**/*.md'], options: { parser: 'markdown' } }],
     }),
   ],
+
+  options: { printWidth: 100, singleQuote: false },
 });
 ```
 
-Пустой массив `overrides: []` не отключает дефолтные правила. Чтобы
-переопределить поведение, добавьте свой override с теми же `files` - он будет
-применён после дефолтного.
+Порядок применения: базовые опции пакета → плагины в порядке массива →
+`options`. Коллекции (`plugins`, `overrides`) дополняются и дедуплицируются,
+скаляры заменяются. Пользовательские `overrides` идут после дефолтных, поэтому
+выигрывают при совпадении `files`.
+
+Скрипт для `package.json` (установщик добавляет его сам):
+
+```json
+{ "scripts": { "lint:format": "prettier . --check --write" } }
+```
+
+`prettier --write` форматирует Vue SFC целиком: script, template и styles.
+Классы в разметке Prettier не сортирует - это делает
+`eslint-plugin-better-tailwindcss` из `@alexlit/config-eslint`.
 
 ## Плагины
 
@@ -199,71 +106,15 @@ export default defineConfig({
 
 `plugins.tailwindcss()` сортирует классы только в `@apply` для CSS, SCSS и LESS.
 Плагин регистрирует только CSS-парсеры, поэтому не трогает разметку Vue, JSX и
-HTML.
-
-Классы в шаблонах Vue/JSX форматирует `eslint-plugin-better-tailwindcss` из
-`@alexlit/config-eslint`: он сортирует их и переносит по вариантам.
+HTML. Классы в разметке сортирует `eslint-plugin-better-tailwindcss` из
+`@alexlit/config-eslint`.
 
 ### Yuku
 
 `plugins.yuku()` включает экспериментальные парсеры `yuku` и `yuku-ts` для
-JavaScript и TypeScript. Плагин пока не стабилен, требует Prettier >= 3.6 и
+JavaScript и TypeScript. Плагин пока не стабилен: требует Prettier >= 3.6 и
 нативные бинарники `yuku`. Для JS/TS под Yuku не загружается
 `prettier-plugin-jsdoc`, поэтому JSDoc для этих файлов не форматируется.
-
-В корневом конфиге репозитория Yuku не включён. Костыли с `overrides` и
-`plugins` внутри них описаны в `plugins/yuku.js`: когда плагин стабилизируется,
-их можно будет упростить.
-
-## Миграция с v26
-
-v27 - breaking-релиз: позиционные аргументы заменены одним объектом.
-
-| v26                                    | v27                                  |
-| -------------------------------------- | ------------------------------------ |
-| `defineConfig()`                       | `defineConfig()`                     |
-| `defineConfig(pluginConfigs)`          | `defineConfig({ plugins })`          |
-| `defineConfig(pluginConfigs, options)` | `defineConfig({ plugins, options })` |
-
-## Миграция с v25
-
-ERB-плагин заменён: `prettier-plugin-eruby` удалён, вместо него используется
-`@4az/prettier-plugin-html-erb`.
-
-| v25                     | После обновления                |
-| ----------------------- | ------------------------------- |
-| `prettier-plugin-eruby` | `@4az/prettier-plugin-html-erb` |
-| `parser: 'eruby-parse'` | `parser: 'erb-template'`        |
-
-`plugins.ruby()` остаётся: `.rb` и `.html.erb` форматируются как раньше. Для ERB
-нужны установленные Ruby-гемы `prettier_print` и `syntax_tree`.
-
-## Миграция с v24
-
-v25 - breaking-релиз: `plugins` и `overrides`, переданные в фабрику, теперь
-дополняют дефолтные значения, а не заменяют их.
-
-| v24                                                       | v25                                              |
-| --------------------------------------------------------- | ------------------------------------------------ |
-| `plugins.mdc({ plugins: ['custom'] })` заменял MDC-плагин | добавляет `custom` к `prettier-plugin-mdc`       |
-| `plugins.mdc({ overrides: [...] })` заменял MDC-override  | добавляет overrides после дефолтного             |
-| `plugins.ruby({ overrides: [] })` отключал ERB-override   | не отключает; добавьте override для `*.html.erb` |
-
-Скалярные опции работают как раньше: значения из `options` заменяют дефолтные.
-
-## Миграция с v23
-
-v24 - breaking-релиз: плагинов по умолчанию больше нет, всё подключается явно.
-
-| v23                            | v24                                           |
-| ------------------------------ | --------------------------------------------- |
-| `createConfig()`               | перечислите нужные плагины явно               |
-| `createConfig({ php: true })`  | `defineConfig([plugins.php()])`               |
-| `createConfig({ sql: false })` | просто не добавляйте `plugins.sql()` в список |
-| `createConfig({}, options)`    | `defineConfig([...], options)`                |
-
-Плагины, включённые по умолчанию в v23: `jsdoc`, `mdc`, `packagejson`, `pug`,
-`sh`, `solidity`, `sort-json`, `xml`.
 
 ## Известные проблемы
 
@@ -271,3 +122,14 @@ v24 - breaking-релиз: плагинов по умолчанию больше
   и заменяет парсеры Babel/TypeScript. Для JS/TS под Yuku не работает
   `prettier-plugin-jsdoc`.
 - **ERB** требует установленных Ruby-гемов `prettier_print` и `syntax_tree`.
+
+## Ручная установка
+
+Если не хотите использовать установщик:
+
+```bash
+npm i @alexlit/config-prettier -D
+```
+
+Дальше возьмите конфиг из раздела [«Конфигурация»](#конфигурация) и добавьте
+скрипт `lint:format` в `package.json`.

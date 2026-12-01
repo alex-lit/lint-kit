@@ -5,21 +5,21 @@
 [![license](https://npmx.dev/api/registry/badge/license/@alexlit/config-npmlint)](LICENSE)
 
 Готовая конфигурация
-[npm-package-json-lint](https://github.com/tclindner/npm-package-json-lint) -
-линтера `package.json` файлов. Пакет собирает рекомендованный базовый конфиг
+[npm-package-json-lint](https://github.com/tclindner/npm-package-json-lint) для
+`package.json`: рекомендованный базовый конфиг
 `npm-package-json-lint-config-default` (обязательные `name` и `version`,
-корректный формат имени и версии, типы всех разделов манифеста) и подключается
-одной строкой через `extends`, чтобы не держать конфигурацию в каждом проекте
-отдельно.
+корректный формат имени и версии, типы всех разделов манифеста) плюс подключение
+одной строкой через `extends`.
 
-Формат пакета - JSON: это конвенция npm-package-json-lint, которая загружает
-конфиги только в форматах JSON/YAML и не поддерживает JS-конфиги.
+Формат пакета - JSON: npm-package-json-lint загружает конфиги только в JSON/YAML
+и не поддерживает JS-конфиги.
 
 ## Содержание
 
 - [Быстрый старт](#быстрый-старт)
-- [Ручная установка](#ручная-установка)
+- [Конфигурация](#конфигурация)
 - [Настройка](#настройка)
+- [Ручная установка](#ручная-установка)
 - [Полезные ссылки](#полезные-ссылки)
 
 ## Быстрый старт
@@ -35,21 +35,14 @@ npx @alexlit/lint-kit --only npmlint
 появится `.npmpackagejsonlintrc.json.example`. Плагинов у пакета нет, поэтому
 выбор плагинов не появится.
 
-## Ручная установка
-
-Если нужен полный контроль над версиями и конфигами:
-
-```bash
-npm i @alexlit/config-npmlint -D
-```
+## Конфигурация
 
 ```json
 // .npmpackagejsonlintrc.json
 { "extends": "@alexlit/config-npmlint" }
 ```
 
-Установщик добавляет скрипт в `package.json` автоматически; при ручной установке
-добавьте его сами:
+Скрипт для `package.json` (установщик добавляет его сам):
 
 ```json
 {
@@ -82,6 +75,17 @@ npm i @alexlit/config-npmlint -D
 Кроме `package.json` пакет умеет проверять `package-lock.json` через
 [lockfile-lint](https://github.com/lirantal/lockfile-lint) - бинарь уже входит в
 зависимости пакета.
+
+## Ручная установка
+
+Если не хотите использовать установщик:
+
+```bash
+npm i @alexlit/config-npmlint -D
+```
+
+Дальше возьмите конфиг из раздела [«Конфигурация»](#конфигурация) и добавьте
+скрипт `lint:npm` в `package.json`.
 
 ## Полезные ссылки
 

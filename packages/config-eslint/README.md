@@ -4,28 +4,20 @@
 [![downloads](https://npmx.dev/api/registry/badge/downloads/@alexlit/config-eslint)](https://npmx.dev/package/@alexlit/config-eslint)
 [![license](https://npmx.dev/api/registry/badge/license/@alexlit/config-eslint)](LICENSE)
 
-Готовая конфигурация [ESLint](https://eslint.org/) в формате flat config:
-настроенные правила для JavaScript, TypeScript, Vue.js, JSON, YAML, импортов,
-Prettier и не только - всё, что обычно приходится настраивать вручную. Вместо
-того чтобы подключать и настраивать каждый плагин по отдельности, соберите
-конфигурацию из готовых модулей.
-
-Плагины модульные: по умолчанию ничего не включено - вы сами перечисляете нужные
-в `defineConfig`.
+Готовая конфигурация [ESLint](https://eslint.org/) в формате flat config для
+JavaScript, TypeScript, Vue.js, JSON, YAML и импортов. Правила разложены по
+модулям-плагинам: подключайте только нужные, не настраивая каждый плагин
+вручную.
 
 ## Содержание
 
 - [Быстрый старт](#быстрый-старт)
-- [Ручная установка](#ручная-установка)
+- [Конфигурация](#конфигурация)
 - [Плагины](#плагины)
-- [Свой конфиг](#свой-конфиг)
-- [Настройки Tailwind CSS](#настройки-tailwind-css)
-  - [Форматирование классов](#форматирование-классов)
-  - [Миграция с `eslint-plugin-tailwindcss`](#миграция-с-eslint-plugin-tailwindcss)
 - [Правила с анализом типов](#правила-с-анализом-типов)
+- [Tailwind CSS](#tailwind-css)
 - [Prettier](#prettier)
-- [Разработка](#разработка)
-- [Миграция с v164](#миграция-с-v164)
+- [Ручная установка](#ручная-установка)
 - [Полезные ссылки](#полезные-ссылки)
 
 ## Быстрый старт
@@ -43,13 +35,9 @@ npx @alexlit/lint-kit --only eslint
 Плагины установщик предложит списком, где рекомендуемый набор уже отмечен -
 оставьте как есть или поправьте.
 
-## Ручная установка
+## Конфигурация
 
-Если нужен полный контроль над версиями и конфигами:
-
-```bash
-npm i @alexlit/config-eslint -D
-```
+`defineConfig` собирает flat-конфиг из базовых настроек и выбранных плагинов:
 
 ```js
 // eslint.config.js
@@ -60,13 +48,39 @@ export default defineConfig({
     plugins.javascript(),
     plugins.typescript(),
     plugins.unicorn(),
-
-    // ...другие плагины
-
     plugins.prettier(),
   ],
 });
 ```
+
+- Каждая фабрика возвращает массив блоков flat-конфига. Передавайте её прямо в
+  `plugins`, spread не нужен.
+- `plugins.prettier()` держите последним: он отключает правила, конфликтующие с
+  Prettier.
+- Свои блоки и настройки передавайте в `options` - они применяются последними и
+  перебивают пресеты.
+- Любая фабрика принимает свой flat-конфиг или массив блоков, который
+  добавляется после предустановленного. Так можно точечно переопределить
+  правила, `settings` и `files`:
+
+```js
+// eslint.config.js
+import { defineConfig, plugins } from '@alexlit/config-eslint';
+
+export default defineConfig({
+  plugins: [
+    plugins.javascript(),
+    plugins.unicorn({ rules: { 'unicorn/no-null': 'off' } }),
+    plugins.vue([
+      { files: ['**/*.vue'], rules: { 'vue/max-lines-per-block': 'off' } },
+    ]),
+  ],
+
+  options: { ignores: ['fixtures/**'], rules: { 'no-console': 'off' } },
+});
+```
+
+Скрипт для `package.json` (установщик добавляет его сам):
 
 ```json
 { "scripts": { "lint:es": "eslint . --fix" } }
@@ -75,59 +89,8 @@ export default defineConfig({
 > [!NOTE]
 >
 > `plugins.javascript()` включает строгие правила для импортов: запрещает
-> относительные импорты вида `..`/`.` , индексные импорты, расширения
+> относительные импорты вида `..` и `.`, индексные импорты, расширения
 > `.ts`/`.js` в путях и алиасы `~` в пользу `@`.
-
-Каждый плагин возвращает массив блоков конфигурации. Передавайте фабрики прямо в
-массив `plugins` - spread не нужен, вложенные массивы разворачиваются
-автоматически. Добавьте только то, что нужно проекту; полный список - в разделе
-[Плагины](#плагины).
-
-> [!NOTE]
->
-> `plugins.prettier()` должен быть последним среди пресетов - он отключает
-> правила, конфликтующие с Prettier. Ваши настройки из `options` применяются
-> после него и перебивают всё, поэтому не включайте туда форматирующие правила.
-
-Больше плагинов - просто допишите их в массив. Пример:
-
-```js
-// eslint.config.js
-import { defineConfig, plugins } from '@alexlit/config-eslint';
-
-export default defineConfig({
-  plugins: [
-    // базовые
-    plugins.deMorgan(),
-    plugins.importX(),
-    plugins.javascript(),
-    plugins.jsdoc(),
-    plugins.json(),
-    plugins.perfectionist(),
-    plugins.regexp(),
-    plugins.sonar(),
-    plugins.stylistic(),
-    plugins.typescript(),
-    plugins.unicorn(),
-
-    // проектные
-    plugins.pinia(),
-    plugins.tanstackQuery(),
-    plugins.unocss(),
-    plugins.vitest(),
-    plugins.vue(),
-    plugins.vueAccessibility(),
-    plugins.vueI18n(),
-    plugins.zod(),
-
-    // стилистика
-    plugins.prettier(),
-  ],
-
-  // дополнительные правила
-  options: { ignores: ['fixtures/**'], rules: { 'no-console': 'off' } },
-});
-```
 
 ## Плагины
 
@@ -156,11 +119,15 @@ export default defineConfig({
 | `plugins.vueI18n()`               | Проверяет Vue.js I18n                         | [`@intlify/eslint-plugin-vue-i18n`](https://vue-i18n.intlify.dev/)                                              |
 | `plugins.zod()`                   | Проверяет Zod-схемы                           | [`eslint-plugin-zod`](https://github.com/marcalexiei/eslint-zod/tree/main/plugins/eslint-plugin-zod)            |
 
-## Свой конфиг
+## Правила с анализом типов
 
-Любая фабрика принимает необязательный flat-конфиг, который добавляется после
-предустановленного. Это позволяет точечно переопределять правила, `settings`,
-`files` и другие опции, не отказываясь от пресета:
+Часть правил (`no-floating-promises`, `no-misused-promises`, `await-thenable`,
+`no-unsafe-*`, `switch-exhaustiveness-check`, `no-unnecessary-condition` и
+другие) требует информации о типах: линтинг работает медленнее, поэтому по
+умолчанию они выключены.
+
+Включить их можно, заменив `plugins.typescript()` на
+`plugins.typescriptTypeChecked()`:
 
 ```js
 // eslint.config.js
@@ -169,22 +136,22 @@ import { defineConfig, plugins } from '@alexlit/config-eslint';
 export default defineConfig({
   plugins: [
     plugins.javascript(),
-    plugins.unicorn({ rules: { 'unicorn/no-null': 'off' } }),
-    plugins.vue([
-      { files: ['**/*.vue'], rules: { 'vue/max-lines-per-block': 'off' } },
-    ]),
+    plugins.typescriptTypeChecked(),
+    plugins.prettier(),
   ],
 });
 ```
 
-Можно передать как один объект, так и массив блоков. Так как конфиг добавляется
-последним, он имеет более высокий приоритет, чем настройки пресета.
+> [!NOTE]
+>
+> Нужен `tsconfig.json` в корне проекта: используется `projectService`.
+> Используйте `plugins.typescriptTypeChecked()` вместо `plugins.typescript()`, а
+> не вместе с ним.
 
-## Настройки Tailwind CSS
+## Tailwind CSS
 
-По умолчанию `plugins.tailwindcss()` использует путь `./styles/tailwind.css`.
-Чтобы указать другой CSS-файл с конфигурацией Tailwind CSS, передайте обычный
-flat-конфиг с настройками плагина:
+`plugins.tailwindcss()` читает конфигурацию из `./styles/tailwind.css`. Чтобы
+указать другой файл, передайте `entryPoint`:
 
 ```js
 // eslint.config.js
@@ -205,116 +172,40 @@ export default defineConfig({
 });
 ```
 
-### Форматирование классов
-
-`plugins.tailwindcss()` сортирует классы и переносит их по вариантам. Для Vue
-статический `class` преобразуется в `:class` с шаблонным литералом, чтобы
-Prettier не схлопывал переносы обратно.
+Плагин сортирует классы и переносит их по вариантам. Для Vue статический `class`
+преобразуется в `:class` с шаблонным литералом, чтобы Prettier не схлопывал
+переносы обратно. По этой же причине для Vue отключаются
+`vue/no-useless-v-bind`, `vue/prefer-separate-static-class` и
+`vue/static-class-names-order`.
 
 `plugins.tailwindcss()` из `@alexlit/config-prettier` сортирует только `@apply`
-в CSS/SCSS/LESS и не конфликтует с ESLint-форматированием разметки.
+в CSS/SCSS/LESS и не конфликтует с форматированием разметки.
 
-Атрибуты `ui` и `:ui` из Nuxt UI добавлены в `selectors`, включая объектные
-значения `:ui`.
-
-`no-unknown-classes` по умолчанию выключен: Nuxt UI и кастомные классы дают
-ложные срабатывания. Включить его можно через переданный конфиг:
-
-```js
-plugins.tailwindcss({
-  rules: { 'better-tailwindcss/no-unknown-classes': 'warn' },
-}),
-```
-
-Для Vue отключаются `vue/no-useless-v-bind`, `vue/prefer-separate-static-class`
-и `vue/static-class-names-order`: они конфликтуют с преобразованием `class` в
-`:class` и переносами классов.
-
-### Миграция с `eslint-plugin-tailwindcss`
-
-| Старое правило                                   | Новое правило                                              |
-| ------------------------------------------------ | ---------------------------------------------------------- |
-| `tailwindcss/classnames-order`                   | `better-tailwindcss/enforce-consistent-class-order`        |
-| `tailwindcss/enforces-canonical-classname`       | `better-tailwindcss/enforce-canonical-classes`             |
-| `tailwindcss/enforces-negative-arbitrary-values` | нет прямого аналога                                        |
-| `tailwindcss/enforces-shorthand`                 | `better-tailwindcss/enforce-shorthand-classes`             |
-| `tailwindcss/important-modifier-suffix`          | `better-tailwindcss/enforce-consistent-important-position` |
-| `tailwindcss/no-arbitrary-value`                 | `better-tailwindcss/no-restricted-classes`                 |
-| `tailwindcss/no-contradicting-classname`         | `better-tailwindcss/no-conflicting-classes`                |
-| `tailwindcss/no-custom-classname`                | `better-tailwindcss/no-unknown-classes`                    |
-| `tailwindcss/no-unnecessary-arbitrary-value`     | `better-tailwindcss/enforce-canonical-classes`             |
-
-Настройка `settings.tailwindcss.cssConfigPath` заменена на
-`settings['better-tailwindcss'].entryPoint`.
-
-## Правила с анализом типов
-
-Правила (`no-floating-promises`, `no-misused-promises`, `await-thenable`,
-`no-unsafe-*`, `switch-exhaustiveness-check`, `no-unnecessary-condition`, …)
-требуют информации о типах, из-за чего линтинг замедляется. По умолчанию они не
-включены.
-
-Чтобы их включить, замените `plugins.typescript()` на
-`plugins.typescriptTypeChecked()`:
-
-```js
-// eslint.config.js
-import { defineConfig, plugins } from '@alexlit/config-eslint';
-
-export default defineConfig({
-  plugins: [
-    plugins.javascript(),
-    plugins.typescriptTypeChecked(), // вместо plugins.typescript()
-    plugins.prettier(),
-  ],
-});
-```
-
-> [!NOTE]
->
-> `plugins.typescriptTypeChecked()` требует `tsconfig.json` в корне проекта
-> (используется `projectService`, поэтому держите `tsconfig.json` и
-> `tsconfig.node.json` в одном корне, если нужно). Используйте его вместо
-> `plugins.typescript()`, а не вместе с ним.
+Атрибуты `ui` и `:ui` из Nuxt UI уже добавлены в `selectors`, включая объектные
+значения.
 
 ## Prettier
 
-`plugins.prettier()` отключает правила ESLint, конфликтующие с Prettier. Сам
-Prettier он **не запускает**.
+`plugins.prettier()` отключает правила ESLint, конфликтующие с Prettier, но сам
+Prettier **не запускает**. Запускайте его отдельно: в редакторе, через
+`prettier --check`/`--write` или lint-staged. `eslint-plugin-prettier` в пакет
+не входит.
 
-Prettier запускайте отдельным шагом: через редактор, `prettier --check`,
-`prettier --write` или lint-staged. `eslint-plugin-prettier` в пакет не входит.
+Держите `plugins.prettier()` последним среди пресетов, а форматирующие правила
+не добавляйте в `options`: иначе они снова начнут конфликтовать с Prettier.
 
-`plugins.prettier()` должен быть последним среди пресетов: он отключает правила,
-которые уже покрывает Prettier. Ваши настройки из `options` применяются после
-него и перебивают всё, поэтому не включайте туда форматирующие правила.
+## Ручная установка
 
-## Разработка
-
-Просмотр итоговой конфигурации:
+Если не хотите использовать установщик:
 
 ```bash
-# Запуск локального инспектора (dev-сервер)
-npm run inspect
-
-# Сборка статичной версии инспектора
-npm run inspect:build
+npm i @alexlit/config-eslint -D
 ```
 
-## Миграция с v164
-
-v165 - breaking-релиз: `defineConfig` принимает один объект вместо массива.
-
-| v164                    | v165                                 |
-| ----------------------- | ------------------------------------ |
-| `defineConfig()`        | `defineConfig()`                     |
-| `defineConfig(configs)` | `defineConfig({ plugins: configs })` |
-
-Свои блоки конфигурации, которые раньше лежали в массиве, перенесите в
-`options`. Spread (`...`) для фабрик больше не нужен.
+Дальше возьмите конфиг из раздела [«Конфигурация»](#конфигурация) и добавьте
+скрипт `lint:es` в `package.json`.
 
 ## Полезные ссылки
 
 - [Awesome ESLint](https://github.com/dustinspecker/awesome-eslint)
 - [ESLint - Documentation](https://eslint.org/docs/latest/)
-- [ESLint - Configure Flat Config](https://eslint.org/docs/latest/use/configure/configuration-files)

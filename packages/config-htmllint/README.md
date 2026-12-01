@@ -4,19 +4,18 @@
 [![downloads](https://npmx.dev/api/registry/badge/downloads/@alexlit/config-htmllint)](https://npmx.dev/package/@alexlit/config-htmllint)
 [![license](https://npmx.dev/api/registry/badge/license/@alexlit/config-htmllint)](LICENSE)
 
-Готовая конфигурация [linthtml](https://github.com/linthtml/linthtml) - линтера
-HTML-разметки. Пакет объединяет рекомендованный базовый конфиг
-`@linthtml/linthtml-config-recommended` с дополнительными правилами (в том числе
-проверками доступности и стиля разметки), чтобы подключить линтер одной строкой
-и не держать сотни строк настроек в каждом проекте.
+Готовая конфигурация [linthtml](https://github.com/linthtml/linthtml) для
+HTML-разметки: рекомендованный базовый конфиг
+`@linthtml/linthtml-config-recommended` плюс дополнительные правила, включая
+проверки доступности и стиля разметки.
 
 ## Содержание
 
 - [Быстрый старт](#быстрый-старт)
-- [Ручная установка](#ручная-установка)
+- [Конфигурация](#конфигурация)
 - [Настройка](#настройка)
-- [Миграция v1 → v2](#миграция-v1--v2)
 - [Расширение для VSCode](#расширение-для-vscode)
+- [Ручная установка](#ручная-установка)
 - [Полезные ссылки](#полезные-ссылки)
 
 ## Быстрый старт
@@ -32,13 +31,7 @@ npx @alexlit/lint-kit --only htmllint
 `linthtml.config.js.example`. Плагинов у пакета нет, поэтому выбор плагинов не
 появится.
 
-## Ручная установка
-
-Если нужен полный контроль над версиями и конфигами:
-
-```bash
-npm i @alexlit/config-htmllint -D
-```
+## Конфигурация
 
 ```js
 // linthtml.config.js
@@ -47,8 +40,7 @@ import { defineConfig } from '@alexlit/config-htmllint';
 export default defineConfig();
 ```
 
-Установщик добавляет скрипт в `package.json` автоматически; при ручной установке
-добавьте его сами:
+Скрипт для `package.json` (установщик добавляет его сам):
 
 ```json
 { "scripts": { "lint:html": "linthtml '**/*.html'" } }
@@ -73,21 +65,20 @@ export default defineConfig({
 });
 ```
 
-## Миграция v1 → v2
-
-v2 - breaking-релиз: функция переименована для консистентности с остальными
-пакетами `@alexlit/config-*`.
-
-| v1                   | v2                   |
-| -------------------- | -------------------- |
-| `createConfig()`     | `defineConfig()`     |
-| `createConfig(opts)` | `defineConfig(opts)` |
-
-Аргументы и их поведение не изменились - достаточно заменить имя функции.
-
 ## Расширение для VSCode
 
 [vscode-linthtml](https://marketplace.visualstudio.com/items?itemName=kamikillerto.vscode-linthtml)
+
+## Ручная установка
+
+Если не хотите использовать установщик:
+
+```bash
+npm i @alexlit/config-htmllint -D
+```
+
+Дальше возьмите конфиг из раздела [«Конфигурация»](#конфигурация) и добавьте
+скрипт `lint:html` в `package.json`.
 
 ## Полезные ссылки
 
