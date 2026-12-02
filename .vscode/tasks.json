@@ -1,0 +1,110 @@
+{
+  "tasks": [
+    {
+      "command": "exec bash -i",
+      "label": "term: config-eslint",
+      "options": { "cwd": "${workspaceFolder}/packages/config-eslint" },
+      "presentation": {
+        "echo": false,
+        "focus": false,
+        "panel": "dedicated",
+        "reveal": "always",
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "runOptions": { "runOn": "folderOpen" },
+      "type": "shell"
+    },
+    {
+      "command": "exec bash -i",
+      "label": "term: config-hooks",
+      "options": { "cwd": "${workspaceFolder}/packages/config-hooks" },
+      "presentation": {
+        "echo": false,
+        "focus": false,
+        "panel": "dedicated",
+        "reveal": "always",
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "runOptions": { "runOn": "folderOpen" },
+      "type": "shell"
+    },
+    {
+      "command": "exec bash -i",
+      "label": "term: config-htmllint",
+      "options": { "cwd": "${workspaceFolder}/packages/config-htmllint" },
+      "presentation": {
+        "echo": false,
+        "focus": false,
+        "panel": "dedicated",
+        "reveal": "always",
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "runOptions": { "runOn": "folderOpen" },
+      "type": "shell"
+    },
+    {
+      "command": "exec bash -i",
+      "label": "term: config-markdownlint",
+      "options": { "cwd": "${workspaceFolder}/packages/config-markdownlint" },
+      "presentation": {
+        "echo": false,
+        "focus": false,
+        "panel": "dedicated",
+        "reveal": "always",
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "runOptions": { "runOn": "folderOpen" },
+      "type": "shell"
+    },
+    {
+      "command": "exec bash -i",
+      "label": "term: config-npmlint",
+      "options": { "cwd": "${workspaceFolder}/packages/config-npmlint" },
+      "presentation": {
+        "echo": false,
+        "focus": false,
+        "panel": "dedicated",
+        "reveal": "always",
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "runOptions": { "runOn": "folderOpen" },
+      "type": "shell"
+    },
+    {
+      "command": "exec bash -i",
+      "label": "term: config-prettier",
+      "options": { "cwd": "${workspaceFolder}/packages/config-prettier" },
+      "presentation": {
+        "echo": false,
+        "focus": false,
+        "panel": "dedicated",
+        "reveal": "always",
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "runOptions": { "runOn": "folderOpen" },
+      "type": "shell"
+    },
+    {
+      "command": "exec bash -i",
+      "label": "term: config-stylelint",
+      "options": { "cwd": "${workspaceFolder}/packages/config-stylelint" },
+      "presentation": {
+        "echo": false,
+        "focus": false,
+        "panel": "dedicated",
+        "reveal": "always",
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "runOptions": { "runOn": "folderOpen" },
+      "type": "shell"
+    }
+  ],
+  "version": "2.0.0"
+}

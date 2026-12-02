@@ -1,6 +1,7 @@
 {
   "folders": [{ "path": "../" }],
   "settings": {
+    "task.allowAutomaticTasks": "on",
     "workbench.colorCustomizations": {
       // фон левой полосы (modern UI)
       "modernActivityBar.background": "#4C4531",

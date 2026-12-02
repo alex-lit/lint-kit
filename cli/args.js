@@ -29,20 +29,20 @@ export const HELP_TEXT = `Lint Kit - интерактивная установк
   npx @alexlit/lint-kit [флаги]
 
 Флаги:
-  -y, --yes             Установить все пакеты с рекомендуемыми плагинами
-  --only <list>         Только перечисленные пакеты (eslint,prettier,...)
-  --skip <list>         Исключить пакеты при установке
-  --plugins <pkg=list>  Плагины пакета через запятую, можно повторять
-  --pm <name>           Пакетный менеджер: npm, pnpm, yarn, bun
   --cwd <dir>           Каталог проекта
   --dry-run             Показать план и ничего не менять
-  --force               Перезаписать конфиги, сохранив копии .bak
   --example             Всегда создавать файлы с суффиксом .example
+  --force               Перезаписать конфиги, сохранив копии .bak
   --no-install          Не устанавливать пакеты
   --no-npmrc            Не менять .npmrc
   --no-scripts          Не менять scripts и simple-git-hooks
+  --only <list>         Только перечисленные пакеты (eslint,prettier,...)
+  --plugins <pkg=list>  Плагины пакета через запятую, можно повторять
+  --pm <name>           Пакетный менеджер: npm, pnpm, yarn, bun
+  --skip <list>         Исключить пакеты при установке
   -h, --help            Показать справку
-  -V, --version         Показать версию
+  -v, --version         Показать версию
+  -y, --yes             Установить все пакеты с рекомендуемыми плагинами
 
 Примеры:
   npx @alexlit/lint-kit
