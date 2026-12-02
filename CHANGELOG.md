@@ -1,4 +1,21 @@
 
+## v225.2.0
+
+[compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@225.1.0...v225.2.0)
+
+### 📖 Documentation
+
+- Убрать раздел «Один пакет» из README ([50932296](https://github.com/alex-lit/lint-kit/commit/50932296))
+
+### 🏡 Chore
+
+- **@alexlit/config-stylelint:** Bump version ([afe5f238](https://github.com/alex-lit/lint-kit/commit/afe5f238))
+- **@alexlit/config-eslint:** Bump version ([85c494df](https://github.com/alex-lit/lint-kit/commit/85c494df))
+
+### ❤️ Contributors
+
+- Alexey Litovchenko ([@alex-lit](https://github.com/alex-lit))
+
 ## v225.1.0
 
 [compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@225.0.4...v225.1.0)
