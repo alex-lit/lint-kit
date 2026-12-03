@@ -1,6 +1,6 @@
 {
   "name": "@alexlit/config-stylelint",
-  "version": "67.1.0",
+  "version": "67.1.1",
   "private": false,
   "description": "Stylelint config",
   "keywords": [
@@ -43,7 +43,7 @@
     "@morev/stylelint-plugin": "^0.7.0",
     "postcss": "^8.5.34",
     "postcss-html": "^2.0.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "stylelint": "18.2.0",
     "stylelint-config-html": "^2.0.0",
     "stylelint-config-recommended-vue": "^2.0.0",
