@@ -25,4 +25,16 @@ export const NO_RESTRICTED_SYNTAX = [
       "Используйте методы массивов(.forEach, .map и т.д.) вместо цикла 'for...of'.",
     selector: 'ForOfStatement',
   },
+  {
+    message:
+      'При вызове useRoute() переменная должна называться строго "$route" (const $route = useRoute()).',
+    selector:
+      'VariableDeclarator[init.callee.name="useRoute"][id.name!="$route"]',
+  },
+  {
+    message:
+      'При вызове useRouter() переменная должна называться строго "$router" (const $router = useRouter()).',
+    selector:
+      'VariableDeclarator[init.callee.name="useRouter"][id.name!="$router"]',
+  },
 ];

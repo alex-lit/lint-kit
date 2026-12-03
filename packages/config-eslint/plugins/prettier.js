@@ -2,7 +2,7 @@ import config from 'eslint-config-prettier';
 import { defineConfig } from 'eslint/config';
 
 import { FILES, VUE_FILES } from '../base.js';
-import { STYLE_RULES } from '../rules/style.js';
+import { STYLE_RULES, VUE_HTML_SELF_CLOSING } from '../rules/style.js';
 
 /**
  * Отключает правила ESLint, конфликтующие с Prettier.
@@ -21,16 +21,7 @@ export const prettier = (customConfig = []) =>
     { files: FILES, ...config, rules: { ...config.rules, ...STYLE_RULES } },
     {
       files: VUE_FILES,
-      rules: {
-        'vue/html-self-closing': [
-          'error',
-          {
-            html: { component: 'always', normal: 'never', void: 'always' },
-            math: 'always',
-            svg: 'always',
-          },
-        ],
-      },
+      rules: { 'vue/html-self-closing': VUE_HTML_SELF_CLOSING },
     },
 
     customConfig,
