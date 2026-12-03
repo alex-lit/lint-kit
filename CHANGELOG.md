@@ -1,4 +1,27 @@
 
+## v225.2.1
+
+[compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@225.2.0...v225.2.1)
+
+### 🩹 Fixes
+
+- **release:** Проверять версию в registry перед публикацией ([dcbbff19](https://github.com/alex-lit/lint-kit/commit/dcbbff19))
+
+### 🏡 Chore
+
+- Добавить задачи VS Code и упорядочить флаги в справке CLI ([0da1435a](https://github.com/alex-lit/lint-kit/commit/0da1435a))
+- **@alexlit/config-npmlint:** Bump version ([db7db91e](https://github.com/alex-lit/lint-kit/commit/db7db91e))
+- **@alexlit/config-stylelint:** Bump version ([b1f09cea](https://github.com/alex-lit/lint-kit/commit/b1f09cea))
+- Обновить зависимости и версии пакетов ([394732c6](https://github.com/alex-lit/lint-kit/commit/394732c6))
+- **@alexlit/config-eslint:** Bump version ([a7d798ec](https://github.com/alex-lit/lint-kit/commit/a7d798ec))
+- **@alexlit/config-prettier:** Bump version ([1574310c](https://github.com/alex-lit/lint-kit/commit/1574310c))
+- **@alexlit/config-stylelint:** Bump version ([799fe0d1](https://github.com/alex-lit/lint-kit/commit/799fe0d1))
+- **@alexlit/config-stylelint:** Bump version ([c03d0781](https://github.com/alex-lit/lint-kit/commit/c03d0781))
+
+### ❤️ Contributors
+
+- Alexey Litovchenko ([@alex-lit](https://github.com/alex-lit))
+
 ## v225.2.0
 
 [compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@225.1.0...v225.2.0)
