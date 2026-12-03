@@ -266,7 +266,13 @@ export const vue = (config = []) =>
       rules: { 'vue/multi-word-component-names': 'off' },
     },
 
-    { files: TEST_FILES, rules: { 'vue/one-component-per-file': 'off' } },
+    {
+      files: TEST_FILES,
+      rules: {
+        'vue/one-component-per-file': 'off',
+        'vue/order-in-components': 'off',
+      },
+    },
 
     config,
   ]);
