@@ -253,7 +253,6 @@ export const vue = (config = []) =>
         'vue/v-for-delimiter-style': ['error'],
         'vue/v-if-else-key': ['error'],
         'vue/v-on-event-hyphenation': ['error'],
-        'vue/v-on-handler-style': ['error', 'inline-function'],
         'vue/valid-define-options': ['error'],
         'vue/valid-next-tick': ['error'],
         'vue/valid-v-bind-sync': ['error'],
