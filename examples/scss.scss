@@ -269,7 +269,34 @@ header {
   &.f {
   }
 
+  &.ui-button {
+    + a {
+      margin-inline-start: var(--ui-button-padding);
+
+      @media ($mobile-l) {
+        margin-inline-start: calc(var(--ui-button-padding) / 2);
+      }
+    }
+  }
+
+  &[test] {
+  }
+
+  [test] {
+  }
+
+  * {
+  }
+
   + .ui-button {
+    margin-inline-start: var(--ui-button-padding);
+
+    @media ($mobile-l) {
+      margin-inline-start: calc(var(--ui-button-padding) / 2);
+    }
+  }
+
+  > .ui-button {
     margin-inline-start: var(--ui-button-padding);
 
     @media ($mobile-l) {
@@ -291,33 +318,6 @@ header {
     @media ($mobile-l) {
       margin-inline-start: calc(var(--ui-button-padding) / 2);
     }
-  }
-
-  > .ui-button {
-    margin-inline-start: var(--ui-button-padding);
-
-    @media ($mobile-l) {
-      margin-inline-start: calc(var(--ui-button-padding) / 2);
-    }
-  }
-
-  &.ui-button {
-    + a {
-      margin-inline-start: var(--ui-button-padding);
-
-      @media ($mobile-l) {
-        margin-inline-start: calc(var(--ui-button-padding) / 2);
-      }
-    }
-  }
-
-  &[test] {
-  }
-
-  [test] {
-  }
-
-  * {
   }
 
   &--block {

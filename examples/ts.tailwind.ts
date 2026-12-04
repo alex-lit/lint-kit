@@ -1,4 +1,4 @@
-const defineAppConfig = (a) => a;
+const defineAppConfig = (a: any) => `${String(a)}0`;
 
 export default defineAppConfig({
   ui: {
@@ -28,7 +28,23 @@ export default defineAppConfig({
         overlay: { true: { overlay: 'bg-elevated/75 backdrop-blur-xs' } },
       },
     },
-    sidebar: { slots: { body: 'overflow-x-hidden' } },
+    sidebar: {
+      slots: {
+        root: 'bg-default',
+        td: `
+          bg-default
+          after:bg-border after:absolute after:inset-y-0 after:w-px
+          data-[pinned=left]:after:inset-e-0
+          data-[pinned=right]:after:inset-s-0
+          [&[data-pinned=left]:has(+[data-pinned=left])]:after:hidden
+          [[data-pinned=right]+&]:after:hidden
+        `,
+        th: `
+          text-muted h-9 px-3 py-2 font-medium
+          has-[[role=checkbox]]:ps-1
+        `,
+      },
+    },
     table: {
       slots: {
         root: 'bg-default',
