@@ -21,7 +21,12 @@ const rules = {
   'better-tailwindcss/enforce-consistent-important-position': 'warn',
   'better-tailwindcss/enforce-consistent-line-wrapping': [
     'error',
-    { group: 'newLine', preferSingleLine: false, vueConvertToBinding: true },
+    {
+      classesPerLine: 1,
+      group: 'emptyLine',
+      preferSingleLine: false,
+      vueConvertToBinding: true,
+    },
   ],
   // Меняют поведение или пересекаются с order/line-wrapping
   'better-tailwindcss/enforce-consistent-variable-syntax': 'off',
