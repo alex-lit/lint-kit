@@ -5,6 +5,9 @@ import { FILES, VUE_FILES } from '../base.js';
 
 const DEFAULT_ENTRY_POINT = './styles/tailwind.css';
 
+/** Пути Nuxt UI app config, в которых лежат Tailwind-классы. */
+const NUXT_UI_CLASS_PATH = String.raw`^ui\..*\.(?:slots|variants|compoundSlots|compoundVariants|base|class|className)(?:\..*)?$`;
+
 const rules = {
   ...plugin.configs.correctness.rules,
 
@@ -82,10 +85,29 @@ export const tailwindcss = (config = []) =>
                 match: [{ type: 'strings' }, { type: 'objectValues' }],
                 name: ':ui',
               },
+              // Nuxt UI app config: классы лежат в объекте defineAppConfig.
+              {
+                kind: 'callee',
+                match: [{ path: NUXT_UI_CLASS_PATH, type: 'objectValues' }],
+                name: '^defineAppConfig$',
+              },
+              // Альтернативный экспорт темы отдельным объектом.
+              {
+                kind: 'variable',
+                match: [{ type: 'objectValues' }],
+                name: '^ui$',
+              },
             ],
           },
         },
       },
+    },
+
+    {
+      // В TS-объектах line wrapping конфликтует с Prettier:
+      // `vueConvertToBinding` работает только для Vue.js.
+      files: ['**/app.config.{js,mjs,ts,mts}'],
+      rules: { 'better-tailwindcss/enforce-consistent-line-wrapping': 'off' },
     },
 
     {

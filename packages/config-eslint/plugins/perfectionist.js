@@ -3,8 +3,61 @@ import { defineConfig } from 'eslint/config';
 
 import { FILES } from '../base.js';
 
+/** Группы внутренних алиасов `@/...`, которые сортируются отдельно */
+const UNIVERSAL_GROUPS = [
+  'api',
+  'assets',
+  'components',
+  'composables',
+  'constants',
+  'directives',
+  'layouts',
+  'pages',
+  'plugins',
+  'stores',
+  'utils',
+];
+
+/** Кастомные группы импортов: хеши и внутренние алиасы */
+const CUSTOM_GROUPS = [
+  // Хеш (Nuxt и Node subpath imports)
+  { elementNamePattern: ['^#'], groupName: 'hash' },
+
+  // @@/
+  { elementNamePattern: ['^@@/'], groupName: 'double-at' },
+
+  // Универсальные
+  ...UNIVERSAL_GROUPS.map((name) => ({
+    elementNamePattern: [`^@/${name}(?:/|$)`],
+    groupName: `universal-${name}`,
+  })),
+];
+
+/** Порядок групп импортов: дефолтный порядок плагина + Nuxt-алиасы */
+const IMPORT_GROUPS = [
+  'type-import',
+  ['value-builtin', 'value-external'],
+  'hash',
+  'double-at',
+  ...UNIVERSAL_GROUPS.map((name) => `universal-${name}`),
+  'type-internal',
+  'value-internal',
+  ['type-parent', 'type-sibling', 'type-index'],
+  ['value-parent', 'value-sibling', 'value-index'],
+  'ts-equals-import',
+  'unknown',
+];
+
 /**
  * Правила сортировки импортов, объектов, интерфейсов и типов.
+ *
+ * Сортировка импортов и объектных структур включена как `warn`: она полезна, но
+ * не должна блокировать CI. Остальные правила `recommended-natural` остаются
+ * `error`.
+ *
+ * Алиасы проекта, не перечисленные в `internalPattern`/`customGroups`, попадают
+ * в `value-internal`/`type-internal`. Свои шаблоны добавляйте через
+ * `plugins.perfectionist([...])`.
  *
  * @param {import('eslint').Linter.Config | import('eslint').Linter.Config[]} [config]
  *
@@ -21,103 +74,44 @@ export const perfectionist = (config = []) =>
         'perfectionist/sort-imports': [
           'warn',
           {
-            customGroups: [
-              // Хеш (Nuxt)
-              { elementNamePattern: ['^#'], groupName: 'hash' },
-
-              // @@/
-              { elementNamePattern: ['^@@/'], groupName: 'double-at' },
-
-              // Универсальные
-              { elementNamePattern: ['^@/api'], groupName: 'universal-api' },
-              {
-                elementNamePattern: ['^@/assets'],
-                groupName: 'universal-assets',
-              },
-              {
-                elementNamePattern: ['^@/components'],
-                groupName: 'universal-components',
-              },
-              {
-                elementNamePattern: ['^@/composables'],
-                groupName: 'universal-composables',
-              },
-              {
-                elementNamePattern: ['^@/constants'],
-                groupName: 'universal-constants',
-              },
-              {
-                elementNamePattern: ['^@/directives'],
-                groupName: 'universal-directives',
-              },
-              {
-                elementNamePattern: ['^@/layouts'],
-                groupName: 'universal-layouts',
-              },
-              {
-                elementNamePattern: ['^@/pages'],
-                groupName: 'universal-pages',
-              },
-              {
-                elementNamePattern: ['^@/plugins'],
-                groupName: 'universal-plugins',
-              },
-              {
-                elementNamePattern: ['^@/stores'],
-                groupName: 'universal-stores',
-              },
-              {
-                elementNamePattern: ['^@/utils'],
-                groupName: 'universal-utils',
-              },
-            ],
-            groups: [
-              'type-import',
-              ['value-builtin', 'value-external'],
-
-              // Хеш (Nuxt)
-              'hash',
-
-              // @@/
-              'double-at',
-
-              // Универсальные
-              'universal-api',
-              'universal-assets',
-              'universal-components',
-              'universal-composables',
-              'universal-constants',
-              'universal-directives',
-              'universal-layouts',
-              'universal-pages',
-              'universal-plugins',
-              'universal-stores',
-              'universal-utils',
-
-              'type-internal',
-              'value-internal',
-
-              ['type-parent', 'type-sibling', 'type-index'],
-              ['value-parent', 'value-sibling', 'value-index'],
-
-              'ts-equals-import',
-              'unknown',
-            ],
-            internalPattern: ['^@@/.*', '^@/.*'],
+            // Список групп повторяет дефолтный порядок плагина и дополнен
+            // Nuxt-алиасами. При обновлении плагина сверяйте его с
+            // `defaultOptions.groups` в `sort-imports`.
+            customGroups: CUSTOM_GROUPS,
+            groups: IMPORT_GROUPS,
+            // Алиасы, не попавшие в customGroups, считаются внутренними
+            // только при совпадении с internalPattern.
+            internalPattern: ['^~/.+', '^@/.+', '^@@/.+', '^#.+'],
+            order: 'asc',
             type: 'natural',
           },
         ],
         'perfectionist/sort-interfaces': [
           'warn',
-          { newlinesBetween: 0, partitionByComment: false, type: 'natural' },
+          {
+            newlinesBetween: 0,
+            order: 'asc',
+            partitionByComment: false,
+            type: 'natural',
+          },
         ],
         'perfectionist/sort-object-types': [
           'warn',
-          { newlinesBetween: 0, partitionByComment: false, type: 'natural' },
+          {
+            newlinesBetween: 0,
+            order: 'asc',
+            partitionByComment: false,
+            type: 'natural',
+          },
         ],
         'perfectionist/sort-objects': [
           'warn',
-          { newlinesBetween: 0, partitionByComment: false, type: 'natural' },
+          {
+            newlinesBetween: 0,
+            order: 'asc',
+            partitionByComment: false,
+            type: 'natural',
+          },
         ],
       },
     },
