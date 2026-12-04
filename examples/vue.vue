@@ -8,6 +8,21 @@
    * @param a
    */
   const a = (a) => a + 1;
+
+  const ui = {
+    avatar: `
+      group-hover/user:scale-none
+      group-has-focus-visible/user:scale-none
+    `,
+    td: `
+      bg-default
+      after:bg-border after:absolute after:inset-y-0 after:w-px
+      data-[pinned=left]:after:inset-e-0
+      data-[pinned=right]:after:inset-s-0
+      [&[data-pinned=left]:has(+[data-pinned=left])]:after:hidden
+      [[data-pinned=right]+&]:after:hidden
+    `,
+  };
 </script>
 
 <template>
