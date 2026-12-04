@@ -104,13 +104,6 @@ export const tailwindcss = (config = []) =>
     },
 
     {
-      // В TS-объектах line wrapping конфликтует с Prettier:
-      // `vueConvertToBinding` работает только для Vue.js.
-      files: ['**/app.config.{js,mjs,ts,mts}'],
-      rules: { 'better-tailwindcss/enforce-consistent-line-wrapping': 'off' },
-    },
-
-    {
       files: VUE_FILES,
       rules: {
         // `vueConvertToBinding` превращает статический class в :class
