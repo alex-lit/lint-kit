@@ -6,7 +6,6 @@ const MEDIA_FEATURES = [
   '--laptop',
   '--tablet',
   '--mobile',
-
   '--reduce-motion',
 
   'any-hover',
@@ -53,14 +52,19 @@ const AT_RULES = [
   'character-variant',
   'container',
   'counter-style',
+  'custom-media',
+  'custom-selector',
   'document',
   'font-face',
   'font-feature-values',
   'keyframes',
+  'layer',
   'media',
   'ornaments',
   'page',
-  'screen',
+  'position-try',
+  'property',
+  'scope',
   'starting-style',
   'styleset',
   'stylistic',
@@ -72,15 +76,53 @@ const AT_RULES = [
 
 const DEEP_PSEUDO_CLASSES = ['deep', 'global', 'slotted'];
 
-const buildAttributeRules = () => [
-  ...LETTERS.map((letter) => ({
-    selector: new RegExp(String.raw`\[${letter}`),
-    type: 'rule',
-  })),
-  { selector: /\[/, type: 'rule' },
+const escapeRegExp = (value) =>
+  value.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+
+/**
+ * Начало селектора с класса.
+ *
+ * `(?![\w-]*(?:--|__))` не даёт обычным классовым паттернам перехватывать
+ * BEM-модификаторы и элементы вида `.block--modifier` и `.block__element`.
+ *
+ * @param {string} prefix - Префикс класса.
+ *
+ * @returns {string} Regex-паттерн начала класса.
+ */
+const buildClassSelector = (prefix) =>
+  String.raw`^&?\.(?![\w-]*(?:--|__))${prefix}`;
+
+/**
+ * Классы: двухбуквенные префиксы, чтобы приблизиться к алфавитному порядку.
+ *
+ * Сначала идут классы, начинающиеся не с буквы, затем для каждой буквы:
+ * одиночная буква (`.a`, `.a1`, `.a-b`) и пары (`.aa`...`.az`).
+ */
+const buildClassRules = () => [
+  { selector: new RegExp(`${buildClassSelector('')}(?![a-z])`), type: 'rule' },
+  ...LETTERS.flatMap((first) => [
+    {
+      selector: new RegExp(`${buildClassSelector(first)}(?![a-z])`),
+      type: 'rule',
+    },
+    ...LETTERS.map((second) => ({
+      selector: new RegExp(buildClassSelector(first + second)),
+      type: 'rule',
+    })),
+  ]),
 ];
 
-const buildLetterRules = (prefix) => [
+/**
+ * BEM-модификаторы и элементы.
+ *
+ * Паттерны намеренно не привязаны к началу: они должны находить `--modifier` и
+ * `__element` и в `&--modifier`, и в полном `.block--modifier`.
+ *
+ * @param {string} prefix - Префикс BEM-суффикса.
+ *
+ * @returns {object[]} Правила порядка для суффиксов.
+ */
+const buildSuffixRules = (prefix) => [
   ...LETTERS.map((letter) => ({
     selector: new RegExp(`${prefix}${letter}`),
     type: 'rule',
@@ -88,33 +130,49 @@ const buildLetterRules = (prefix) => [
   { selector: new RegExp(prefix), type: 'rule' },
 ];
 
+const buildAttributeRules = () => [
+  ...LETTERS.map((letter) => ({
+    selector: new RegExp(String.raw`^&?\[${letter}`),
+    type: 'rule',
+  })),
+  { selector: /^&?\[/, type: 'rule' },
+];
+
 const buildPseudoClassBemRules = (prefix) =>
   DEEP_PSEUDO_CLASSES.flatMap((pseudo) => [
     ...LETTERS.map((letter) => ({
-      selector: new RegExp(String.raw`:${pseudo}\(&${prefix}${letter}`),
+      selector: new RegExp(String.raw`^:${pseudo}\(&${prefix}${letter}`),
       type: 'rule',
     })),
-    { selector: new RegExp(String.raw`:${pseudo}\(&${prefix}`), type: 'rule' },
+    { selector: new RegExp(String.raw`^:${pseudo}\(&${prefix}`), type: 'rule' },
   ]);
 
 const buildMediaFeatureRules = () =>
-  MEDIA_FEATURES.map((parameter) => ({
+  MEDIA_FEATURES.toSorted((a, b) => a.localeCompare(b)).map((parameter) => ({
     name: 'media',
-    parameter,
+    parameter: new RegExp(
+      String.raw`(?:^|[\s(])(?:min-|max-)?${escapeRegExp(parameter)}(?![\w-])`,
+      'i',
+    ),
     type: 'at-rule',
   }));
 
 const buildPseudoClassRules = () => [
   ...LETTERS.map((letter) => ({
-    selector: new RegExp(String.raw`:(?!deep\b|slotted\b|global\b)${letter}`),
+    selector: new RegExp(
+      String.raw`^&?:(?!deep\b|slotted\b|global\b)${letter}`,
+    ),
     type: 'rule',
   })),
-  { selector: /:(?!deep\b|slotted\b|global\b)/, type: 'rule' },
+  { selector: /^&?:(?!deep\b|slotted\b|global\b)/, type: 'rule' },
 ];
 
 const buildPseudoElementRules = () => [
-  ...LETTERS.map((letter) => ({ selector: `::${letter}`, type: 'rule' })),
-  { selector: '::', type: 'rule' },
+  ...LETTERS.map((letter) => ({
+    selector: new RegExp(`^&?::${letter}`),
+    type: 'rule',
+  })),
+  { selector: /^&?::/, type: 'rule' },
 ];
 
 const DEFAULTS = {
@@ -143,7 +201,7 @@ const DEFAULTS = {
       // Объявления
       'declarations',
 
-      // Медиавыражения
+      // Медиавыражения в алфавитном порядке
       ...buildMediaFeatureRules(),
 
       // At-правила
@@ -161,30 +219,30 @@ const DEFAULTS = {
       ...buildPseudoClassBemRules('__'),
 
       // Селектор по ID
-      { selector: /#/, type: 'rule' },
+      { selector: /^&?#/, type: 'rule' },
 
       // Список селекторов
-      { selector: ',', type: 'rule' },
+      { selector: /,/, type: 'rule' },
 
       // Селекторы классов
-      ...buildLetterRules(String.raw`\.`),
+      ...buildClassRules(),
 
       // Селекторы атрибутов
       ...buildAttributeRules(),
 
       // Комбинаторы
-      { selector: /\*/, type: 'rule' },
-      { selector: /\+/, type: 'rule' },
-      { selector: />/, type: 'rule' },
-      { selector: /\|\|/, type: 'rule' },
-      { selector: /~/, type: 'rule' },
+      { selector: /^&?\s*\*/, type: 'rule' },
+      { selector: /^&?\s*\+/, type: 'rule' },
+      { selector: /^&?\s*>/, type: 'rule' },
+      { selector: /^&?\s*\|\|/, type: 'rule' },
+      { selector: /^&?\s*~/, type: 'rule' },
       'rules',
 
       // BEM-модификатор
-      ...buildLetterRules('--'),
+      ...buildSuffixRules('--'),
 
       // BEM-элемент
-      ...buildLetterRules('__'),
+      ...buildSuffixRules('__'),
     ],
     'order/properties-alphabetical-order': true,
   },
