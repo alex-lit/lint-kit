@@ -1,6 +1,6 @@
 {
   "name": "@alexlit/config-eslint",
-  "version": "167.9.0",
+  "version": "167.10.0",
   "private": false,
   "description": "eslint config",
   "keywords": [
@@ -47,7 +47,7 @@
     "@eslint/js": "^10.0.1",
     "@eslint/json": "^2.1.2",
     "@intlify/eslint-plugin-vue-i18n": "^4.5.1",
-    "@stylistic/eslint-plugin": "^6.0.2",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "@tanstack/eslint-plugin-query": "^5.108.6",
     "@unocss/eslint-config": "^66.14.0",
     "@vitest/eslint-plugin": "^1.6.28",
@@ -56,7 +56,7 @@
     "eslint-plugin-better-tailwindcss": "^4.11.0",
     "eslint-plugin-de-morgan": "^2.3.0",
     "eslint-plugin-import-x": "^4.19.0",
-    "eslint-plugin-jsdoc": "^65.7.3",
+    "eslint-plugin-jsdoc": "^65.7.4",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-pinia": "^0.4.2",
     "eslint-plugin-regexp": "^3.3.3",
@@ -68,7 +68,7 @@
     "globals": "^17.15.0",
     "jsonc-eslint-parser": "^3.3.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0",
+    "typescript-eslint": "^8.75.0",
     "vue-eslint-parser": "^10.5.1",
     "yaml-eslint-parser": "^2.1.0"
   },
