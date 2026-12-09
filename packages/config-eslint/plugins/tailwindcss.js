@@ -9,11 +9,8 @@ const DEFAULT_ENTRY_POINT = './styles/tailwind.css';
 const NUXT_UI_CLASS_PATH = String.raw`^ui\..*\.(?:slots|variants|compoundSlots|compoundVariants|base|class|className)(?:\..*)?$`;
 
 const rules = {
-  ...plugin.configs.correctness.rules,
+  ...plugin.configs.recommended.rules,
 
-  // Безопасные autofix-правила, не меняющие переносы и порядок
-  'better-tailwindcss/enforce-canonical-classes': 'warn',
-  // Сортировка классов и перенос по вариантам
   'better-tailwindcss/enforce-consistent-class-order': [
     'error',
     { order: 'strict' },
@@ -28,15 +25,12 @@ const rules = {
       vueConvertToBinding: true,
     },
   ],
-  // Меняют поведение или пересекаются с order/line-wrapping
-  'better-tailwindcss/enforce-consistent-variable-syntax': 'off',
-  'better-tailwindcss/enforce-consistent-variant-order': 'off',
+  'better-tailwindcss/enforce-consistent-variant-order': 'warn',
   'better-tailwindcss/enforce-logical-properties': 'off',
   'better-tailwindcss/enforce-shorthand-classes': 'warn',
   'better-tailwindcss/no-deprecated-classes': 'warn',
   'better-tailwindcss/no-duplicate-classes': 'warn',
   'better-tailwindcss/no-restricted-classes': 'off',
-  // В Nuxt UI и кастомных классах правило даёт много ложных срабатываний
   'better-tailwindcss/no-unknown-classes': 'off',
   'better-tailwindcss/no-unnecessary-whitespace': 'warn',
 };
