@@ -2,12 +2,18 @@ import { mergeConfigs } from '../utils/merge-configs.js';
 
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
 
-const MEDIA_FEATURES = [
+/**
+ * Кастомные медиавыражения в порядке применения: от большего брейкпоинта к
+ * меньшему. Порядок значим и намеренно не сортируется.
+ */
+const CUSTOM_MEDIA_FEATURES = [
   '--laptop',
   '--tablet',
   '--mobile',
   '--reduce-motion',
+];
 
+const MEDIA_FEATURES = [
   'any-hover',
   'any-pointer',
   'aspect-ratio',
@@ -148,7 +154,10 @@ const buildPseudoClassBemRules = (prefix) =>
   ]);
 
 const buildMediaFeatureRules = () =>
-  MEDIA_FEATURES.toSorted((a, b) => a.localeCompare(b)).map((parameter) => ({
+  [
+    ...CUSTOM_MEDIA_FEATURES,
+    ...MEDIA_FEATURES.toSorted((a, b) => a.localeCompare(b)),
+  ].map((parameter) => ({
     name: 'media',
     parameter: new RegExp(
       String.raw`(?:^|[\s(])(?:min-|max-)?${escapeRegExp(parameter)}(?![\w-])`,
@@ -201,7 +210,8 @@ const DEFAULTS = {
       // Объявления
       'declarations',
 
-      // Медиавыражения в алфавитном порядке
+      // Кастомные медиавыражения в порядке объявления,
+      // стандартные медиафичи в алфавитном порядке
       ...buildMediaFeatureRules(),
 
       // At-правила
