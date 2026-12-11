@@ -1,5 +1,5 @@
 /* eslint-disable unicorn/no-null */
-import { createDefineRules } from '@morev/stylelint-plugin';
+import { createDefineRules } from '@morev/bem-stylelint-plugin';
 
 import { mergeConfigs } from '../utils/merge-configs.js';
 
@@ -12,10 +12,6 @@ const DEFAULTS = {
     {
       files: ['**/*.{css,scss,vue}'],
       rules: defineRules({
-        '@morev/base/no-selectors-in-at-rules': [
-          true,
-          { ignore: { layer: '*' } },
-        ],
         '@morev/bem/block-variable': null,
         '@morev/bem/match-file-name': [true, {}],
         '@morev/bem/no-block-properties': [
@@ -23,12 +19,16 @@ const DEFAULTS = {
           { ignoreBlocks: [], presets: ['EXTERNAL_GEOMETRY'] },
         ],
         '@morev/bem/no-chained-entities': [true, {}],
+        '@morev/bem/no-selectors-in-at-rules': [
+          true,
+          { ignore: { layer: '*' } },
+        ],
         '@morev/bem/no-side-effects': [
           true,
           { ignore: ['/^>/', '/^:deep/', '/^:global/'] },
         ],
+        '@morev/bem/no-unused-variables': [true, { ignore: [] }],
         '@morev/bem/selector-pattern': [true, {}],
-        '@morev/sass/no-unused-variables': [true, { ignore: [] }],
       }),
     },
     {
@@ -36,7 +36,7 @@ const DEFAULTS = {
       rules: defineRules({ '@morev/bem/match-file-name': null }),
     },
   ],
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
 };
 
 /**
@@ -46,6 +46,6 @@ const DEFAULTS = {
  *
  * @returns {import('stylelint').Config}
  *
- * @see [@morev/stylelint-plugin](https://morevm.github.io/stylelint-plugin/)
+ * @see [@morev/bem-stylelint-plugin](https://morevm.github.io/bem-stylelint-plugin/)
  */
 export const bem = (options = {}) => mergeConfigs(DEFAULTS, options);

@@ -1,6 +1,6 @@
 {
   "name": "@alexlit/config-stylelint",
-  "version": "68.0.3",
+  "version": "69.0.0",
   "private": false,
   "description": "Stylelint config",
   "keywords": [
@@ -40,7 +40,7 @@
   },
   "dependencies": {
     "@double-great/stylelint-a11y": "^3.8.4",
-    "@morev/stylelint-plugin": "^0.7.0",
+    "@morev/bem-stylelint-plugin": "^1.1.0",
     "postcss": "^8.5.34",
     "postcss-html": "^2.0.1",
     "prettier": "^3.10.2",
