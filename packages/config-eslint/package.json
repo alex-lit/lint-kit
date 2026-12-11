@@ -1,6 +1,6 @@
 {
   "name": "@alexlit/config-eslint",
-  "version": "167.11.1",
+  "version": "167.11.2",
   "private": false,
   "description": "eslint config",
   "keywords": [
@@ -55,7 +55,7 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
     "eslint-plugin-de-morgan": "^2.3.0",
-    "eslint-plugin-import-x": "^4.19.0",
+    "eslint-plugin-import-x": "^4.19.1",
     "eslint-plugin-jsdoc": "^65.7.5",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-pinia": "^0.4.2",
