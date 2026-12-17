@@ -22,7 +22,8 @@ JavaScript, TypeScript, Vue.js, JSON, YAML и импортов. Правила �
 
 ## Быстрый старт
 
-Рекомендуемый способ - установщик Lint Kit:
+Рекомендуемый способ -
+[установщик Lint Kit](https://github.com/alex-lit/lint-kit#readme):
 
 ```bash
 npx @alexlit/lint-kit --only eslint
