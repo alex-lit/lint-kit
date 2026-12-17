@@ -230,6 +230,7 @@ export const vue = (config = []) =>
             useSlots: '$slots',
           },
         ],
+        'vue/require-prop-comment': 'warn',
         'vue/require-typed-object-prop': 'error',
         'vue/require-typed-ref': 'error',
         'vue/slot-name-casing': ['error', 'kebab-case'],
