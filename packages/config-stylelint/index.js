@@ -161,13 +161,19 @@ const defineConfig = ({ options = {}, plugins = [] } = {}) => {
     ignoreFiles: [
       '.*',
       '.*/**',
+      '**/*.min.css',
       'build/**',
+      'coverage/**',
       'dist/**',
       'docs/**',
       'node_modules/**',
-      'storybook-*/**',
+      'storybook*/**',
+      'vendor/**',
     ],
     plugins: [],
+    reportDescriptionlessDisables: true,
+    reportInvalidScopeDisables: true,
+    reportNeedlessDisables: true,
     rules: BASE_RULES,
   };
 

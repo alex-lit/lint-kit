@@ -122,5 +122,7 @@ npm i @alexlit/config-stylelint -D
 ## Полезные ссылки
 
 - [awesome-stylelint](https://github.com/stylelint/awesome-stylelint)
+- [stylelint-plugin-defensive-css](https://github.com/yuschick/stylelint-plugin-defensive-css)
 - [stylelint-scales](https://github.com/jeddy3/stylelint-scales)
+- [stylelint-declaration-strict-value](https://github.com/AndyOGo/stylelint-declaration-strict-value)
 - [stylelint-value-no-unknown-custom-properties](https://github.com/csstools/stylelint-value-no-unknown-custom-properties)
