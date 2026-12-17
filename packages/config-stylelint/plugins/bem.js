@@ -8,6 +8,8 @@ const defineRules = createDefineRules({
 });
 
 const DEFAULTS = {
+  // Правила лежат в overrides, как рекомендует плагин: так проверки БЭМ
+  // не затрагивают глобальные стили (reset, переменные, утилиты).
   overrides: [
     {
       files: ['**/*.{css,pcss,postcss,sass,scss,vue}'],
@@ -19,6 +21,7 @@ const DEFAULTS = {
           '@morev/bem/no-block-properties': [
             true,
             {
+              allowProperties: ['position'],
               ignoreBlocks: [],
               presets: [
                 'EXTERNAL_GEOMETRY',
@@ -46,6 +49,9 @@ const DEFAULTS = {
       },
     },
     {
+      // Имя файла сверяем с блоком только в обычных Vue-компонентах.
+      // В CSS/SCSS и составных `*.*.vue` (stories, spec и т.п.)
+      // имя файла не обязано совпадать с именем блока.
       files: ['**/*.{css,pcss,postcss,sass,scss}', '**/*.*.vue'],
       rules: defineRules({ '@morev/bem/match-file-name': null }),
     },
@@ -55,6 +61,11 @@ const DEFAULTS = {
 
 /**
  * Настраивает линтинг по методологии БЭМ.
+ *
+ * Дефолтные правила заданы в `overrides`, чтобы проверки применялись только к
+ * стилевым файлам, а не к глобальным стилям. Поэтому переопределять их нужно
+ * тоже через `overrides` с подходящими `files` (например, `bem({ overrides:
+ * [...] })`), а не через `rules`.
  *
  * @param {Partial<import('stylelint').Config>} [options]
  *

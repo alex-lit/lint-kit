@@ -144,8 +144,9 @@ const BASE_RULES = {
  *
  * Приоритет (от низкого к высокому): база → конфиги плагинов по порядку →
  * `options`. Коллекции (`extends`, `ignoreFiles`, `overrides`, `plugins`)
- * конкатенируются (дубли `plugins` убираются), `rules` - поверхностное
- * слияние.
+ * конкатенируются (дубли `plugins` убираются), `rules` - поверхностное слияние.
+ * Stylelint применяет `overrides` поверх корневых `rules`, поэтому правила из
+ * `overrides` переопределяются только другим `overrides`.
  *
  * @param {object} [config] - Настройки конфигурации
  * @param {import('stylelint').Config} [config.options] - Базовые опции

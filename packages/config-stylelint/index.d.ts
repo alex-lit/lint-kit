@@ -6,7 +6,8 @@ import type { Config } from 'stylelint';
  *
  * Коллекции (`extends`, `ignoreFiles`, `overrides`, `plugins`) дополняют
  * значения по умолчанию, `rules` мержатся поверхностно, остальные поля
- * заменяются. Для каждого элемента `overrides` обязателен `files`.
+ * заменяются. Для каждого элемента `overrides` обязателен `files`. Stylelint
+ * применяет `overrides` поверх корневых `rules`.
  */
 type PluginOptions = Partial<Config>;
 
@@ -16,6 +17,10 @@ type PluginOptions = Partial<Config>;
  */
 interface Plugins {
   a11y: (options?: PluginOptions) => Config;
+  /**
+   * Правила БЭМ заданы в `overrides`: переопределяйте их через `overrides` с
+   * подходящими `files`, а не через `rules`.
+   */
   bem: (options?: PluginOptions) => Config;
   colorFormat: (options?: PluginOptions) => Config;
   declarationBlockNoIgnoredProperties: (options?: PluginOptions) => Config;
@@ -43,7 +48,8 @@ declare const plugins: Plugins;
  *
  * Приоритет (от низкого к высокому): база → конфиги плагинов по порядку →
  * `options`. `extends`, `ignoreFiles`, `overrides` и `plugins` конкатенируются
- * (дубли `plugins` убираются), `rules` - поверхностное слияние.
+ * (дубли `plugins` убираются), `rules` - поверхностное слияние. При этом
+ * Stylelint применяет `overrides` поверх корневых `rules`.
  *
  * @param config - Настройки конфигурации
  * @param config.options - Базовые опции Stylelint, наивысший приоритет

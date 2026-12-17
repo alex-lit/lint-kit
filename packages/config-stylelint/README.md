@@ -48,10 +48,14 @@ export default defineConfig({
 - Каждая фабрика - отдельная проверка. Добавляйте только нужные, полный список -
   в разделе [Проверки](#проверки).
 - `options` - общие настройки Stylelint: правила, `ignoreFiles` и т.д. Они
-  применяются последними и перебивают настройки всех проверок.
+  применяются последними и перебивают настройки проверок в корневых `rules`.
 - Фабрика принимает `rules` и `overrides`. `rules` мержатся поверхностно:
   одноимённое правило заменяет дефолтное целиком. `files` в override
   обязателен - без него Stylelint падает с ошибкой.
+- Stylelint применяет `overrides` поверх корневых `rules`: последний подходящий
+  override имеет наивысший приоритет. Если проверка задаёт правила в `overrides`
+  (например, `plugins.bem()`), переопределяйте их тоже через `overrides` с
+  подходящими `files`, а не через `rules` или `options.rules`.
 
 ```js
 // stylelint.config.js
@@ -74,6 +78,59 @@ export default defineConfig({
 Порядок применения: база → проверки по порядку → `options`. Коллекции
 (`extends`, `ignoreFiles`, `overrides`, `plugins`) дополняются, `plugins`
 дедуплицируются, остальные поля заменяются.
+
+### Правила БЭМ
+
+`plugins.bem()` кладёт правила в `overrides`, как рекомендует
+[`@morev/bem-stylelint-plugin`](https://morevm.github.io/bem-stylelint-plugin/guide/usage.html):
+так проверки не затрагивают глобальные стили. Переопределяйте их через
+`overrides` с теми же `files`:
+
+```js
+// stylelint.config.js
+import { createDefineRules } from '@morev/bem-stylelint-plugin';
+import { defineConfig, plugins } from '@alexlit/config-stylelint';
+
+const defineBemRules = createDefineRules({
+  separators: { element: '__', modifier: '--', modifierValue: '--' },
+});
+
+export default defineConfig({
+  plugins: [
+    plugins.bem({
+      overrides: [
+        {
+          files: ['**/*.{css,pcss,postcss,sass,scss,vue}'],
+          rules: defineBemRules({
+            '@morev/bem/selector-pattern': null,
+            '@morev/bem/no-block-properties': [
+              true,
+              {
+                allowProperties: ['position'],
+                ignoreBlocks: ['layout'],
+                presets: [
+                  'EXTERNAL_GEOMETRY',
+                  'CONTEXT_DEPENDENT',
+                  'POSITIONING',
+                ],
+              },
+            ],
+          }),
+        },
+      ],
+    }),
+  ],
+});
+```
+
+Настройка правила заменяется целиком, поэтому остальные опции правила нужно
+повторить. `createDefineRules` сохраняет сепараторы пакета
+(`modifierValue: '--'`), иначе плагин возьмёт свой дефолт `modifierValue: '_'`.
+Для импорта `createDefineRules` пакет `@morev/bem-stylelint-plugin` должен быть
+доступен в проекте (при pnpm добавьте его в зависимости явно).
+
+Из коробки `@morev/bem/match-file-name` включён только для обычных `*.vue`: для
+CSS/SCSS и `*.*.vue` он отключён отдельным `override`.
 
 Скрипт для `package.json` (установщик добавляет его сам):
 
