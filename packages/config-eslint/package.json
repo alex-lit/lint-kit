@@ -1,6 +1,6 @@
 {
   "name": "@alexlit/config-eslint",
-  "version": "168.3.2",
+  "version": "168.3.3",
   "private": false,
   "description": "eslint config",
   "keywords": [
@@ -48,7 +48,7 @@
     "@eslint/json": "^2.1.2",
     "@intlify/eslint-plugin-vue-i18n": "^4.5.1",
     "@stylistic/eslint-plugin": "^6.1.0",
-    "@tanstack/eslint-plugin-query": "^5.108.7",
+    "@tanstack/eslint-plugin-query": "^5.108.8",
     "@unocss/eslint-config": "^66.14.0",
     "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^10.17.0",
