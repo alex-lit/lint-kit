@@ -24,6 +24,7 @@ export const javascript = (config = []) =>
         ...STYLE_RULES,
         'default-case-last': 'error',
         'dot-notation': ['error'],
+        'eqeqeq': ['error', 'always'],
         'grouped-accessor-pairs': ['error', 'getBeforeSet'],
         'no-alert': 'error',
         'no-console': 'warn',
