@@ -21,6 +21,12 @@ export default defineConfig({
     plugins.mediaUseCustomMedia(),
     plugins.noUnresolvedModule(),
     plugins.noUnsupportedBrowserFeatures(),
+    plugins.scales({
+      rules: {
+        'scales/alpha-values': [80, 90],
+        'scales/line-heights': [1, 1.5],
+      },
+    }),
 
     // Кодстайл
     plugins.prettier(),

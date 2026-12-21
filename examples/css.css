@@ -4,8 +4,10 @@
   @apply sm:block lg:text-lg;
 
   background-color: green;
+  border: 1px solid hsl(var(--accent) / 0.8);
   color: red;
   font-weight: bold;
+  line-height: 1.5;
 
   @media (--laptop) {
     color: red;
