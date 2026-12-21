@@ -34,6 +34,8 @@ interface Plugins {
   noUnsupportedBrowserFeatures: (options?: PluginOptions) => Config;
   order: (options?: PluginOptions) => Config;
   prettier: (options?: PluginOptions) => Config;
+  /** Правил по умолчанию нет: шкалы задаются проектом через `rules`. */
+  scales: (options?: PluginOptions) => Config;
   scss: (options?: PluginOptions) => Config;
   selectorNoEmpty: (options?: PluginOptions) => Config;
   useNesting: (options?: PluginOptions) => Config;

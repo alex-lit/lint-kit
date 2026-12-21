@@ -132,6 +132,33 @@ export default defineConfig({
 Из коробки `@morev/bem/match-file-name` включён только для обычных `*.vue`: для
 CSS/SCSS и `*.*.vue` он отключён отдельным `override`.
 
+### Числовые шкалы
+
+`plugins.scales()` только подключает
+[`stylelint-scales`](https://github.com/jeddy3/stylelint-scales): правил по
+умолчанию нет, потому что шкалы уникальны для каждого проекта. Передайте нужные
+правила через `rules`:
+
+```js
+// stylelint.config.js
+import { defineConfig, plugins } from '@alexlit/config-stylelint';
+
+export default defineConfig({
+  plugins: [
+    plugins.scales({
+      rules: {
+        'scales/font-weights': [400, 500, 600, 700],
+        'scales/space': [{ scale: [0, 0.5, 1, 1.5, 2], units: ['rem'] }],
+      },
+    }),
+  ],
+});
+```
+
+Все правила `scales/*` автофиксятся: при запуске с `--fix` подходящие значения
+заменяются на ближайшие из шкалы. Полный список правил и формат опций смотрите в
+[README плагина](https://github.com/jeddy3/stylelint-scales#readme).
+
 Скрипт для `package.json` (установщик добавляет его сам):
 
 ```json
@@ -160,6 +187,7 @@ CSS/SCSS и `*.*.vue` он отключён отдельным `override`.
 | `plugins.noUnsupportedBrowserFeatures()`        | Проверяет поддержку CSS-функций целевыми браузерами  | [`stylelint-no-unsupported-browser-features`](https://github.com/ismay/stylelint-no-unsupported-browser-features)                       |
 | `plugins.order()`                               | Настраивает порядок свойств и селекторов             | [`stylelint-order`](https://github.com/hudochenkov/stylelint-order)                                                                     |
 | `plugins.prettier()`                            | Интегрирует Prettier                                 | [`stylelint-prettier`](https://github.com/prettier/stylelint-prettier)                                                                  |
+| `plugins.scales()`                              | Подключает числовые шкалы (без правил по умолчанию)  | [`stylelint-scales`](https://github.com/jeddy3/stylelint-scales)                                                                        |
 | `plugins.scss()`                                | Настраивает линтинг SCSS                             | [`stylelint-scss`](https://github.com/kristerkari/stylelint-scss)                                                                       |
 | `plugins.selectorNoEmpty()`                     | Запрещает пустые селекторы                           | [`stylelint-selector-no-empty`](https://github.com/ssivanatarajan/stylelint-selector-no-empty)                                          |
 | `plugins.useNesting()`                          | Требует использования CSS-вложенности                | [`stylelint-use-nesting`](https://github.com/csstools/stylelint-use-nesting)                                                            |
@@ -180,6 +208,5 @@ npm i @alexlit/config-stylelint -D
 
 - [awesome-stylelint](https://github.com/stylelint/awesome-stylelint)
 - [stylelint-plugin-defensive-css](https://github.com/yuschick/stylelint-plugin-defensive-css)
-- [stylelint-scales](https://github.com/jeddy3/stylelint-scales)
 - [stylelint-declaration-strict-value](https://github.com/AndyOGo/stylelint-declaration-strict-value)
 - [stylelint-value-no-unknown-custom-properties](https://github.com/csstools/stylelint-value-no-unknown-custom-properties)

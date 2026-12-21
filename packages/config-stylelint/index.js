@@ -13,6 +13,7 @@ import { noUnresolvedModule } from './plugins/no-unresolved-module.js';
 import { noUnsupportedBrowserFeatures } from './plugins/no-unsupported-browser-features.js';
 import { order } from './plugins/order.js';
 import { prettier } from './plugins/prettier.js';
+import { scales } from './plugins/scales.js';
 import { scss } from './plugins/scss.js';
 import { selectorNoEmpty } from './plugins/selector-no-empty.js';
 import { useNesting } from './plugins/use-nesting.js';
@@ -35,6 +36,7 @@ const plugins = {
   noUnsupportedBrowserFeatures,
   order,
   prettier,
+  scales,
   scss,
   selectorNoEmpty,
   useNesting,
