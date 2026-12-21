@@ -260,6 +260,8 @@ const resolveSelection = async ({ defaultPackageIds, flags }) => {
   });
 
   if (collected === undefined) {
+    // `undefined` - штатный результат отмены интерактивного выбора.
+    // eslint-disable-next-line consistent-return
     return;
   }
 
@@ -571,7 +573,9 @@ export const run = async (rawArguments) => {
     }
   } else {
     writeLine('');
-    plan.summary.forEach((line) => writeLine(line));
+    plan.summary.forEach((line) => {
+      writeLine(line);
+    });
     writeLine('');
   }
 

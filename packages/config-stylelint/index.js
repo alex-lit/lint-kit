@@ -158,7 +158,7 @@ const BASE_RULES = {
  *
  * @returns {import('stylelint').Config}
  */
-const defineConfig = ({ options = {}, plugins = [] } = {}) => {
+const defineConfig = ({ options = {}, plugins: pluginConfigs = [] } = {}) => {
   const baseConfig = {
     extends: ['stylelint-config-standard'],
     ignoreFiles: [
@@ -180,7 +180,7 @@ const defineConfig = ({ options = {}, plugins = [] } = {}) => {
     rules: BASE_RULES,
   };
 
-  return mergeConfigs(baseConfig, ...plugins, options);
+  return mergeConfigs(baseConfig, ...pluginConfigs, options);
 };
 
 export { defineConfig, plugins };

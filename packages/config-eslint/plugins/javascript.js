@@ -20,8 +20,13 @@ export const javascript = (config = []) =>
     {
       files: FILES,
       rules: {
+        'array-callback-return': [
+          'error',
+          { allowImplicit: false, checkForEach: true },
+        ],
         'arrow-body-style': ['error', 'as-needed'],
         ...STYLE_RULES,
+        'consistent-return': 'error',
         'default-case-last': 'error',
         'dot-notation': ['error'],
         'eqeqeq': ['error', 'always'],
@@ -34,7 +39,10 @@ export const javascript = (config = []) =>
         ],
         'no-else-return': 'error',
         'no-implicit-coercion': 'error',
+        'no-multi-assign': 'error',
+        'no-new-func': 'error',
         'no-param-reassign': ['error', { props: false }],
+        'no-promise-executor-return': 'error',
         'no-restricted-exports': [
           'error',
           {
@@ -89,12 +97,27 @@ export const javascript = (config = []) =>
           },
         ],
         'no-restricted-syntax': ['error', ...NO_RESTRICTED_SYNTAX],
+        'no-return-assign': ['error', 'always'],
+        'no-sequences': 'error',
+        'no-shadow': 'error',
+        'no-throw-literal': 'error',
+        'no-unused-expressions': 'error',
+        'no-use-before-define': [
+          'error',
+          {
+            allowNamedExports: false,
+            classes: true,
+            functions: false,
+            variables: true,
+          },
+        ],
         'no-useless-rename': 'error',
         'prefer-arrow-callback': [
           'error',
           { allowNamedFunctions: false, allowUnboundThis: false },
         ],
         'prefer-const': 'warn',
+        'prefer-promise-reject-errors': ['error', { allowEmptyReject: false }],
         'prefer-template': 'warn',
         'require-await': 'error',
       },

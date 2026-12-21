@@ -23,9 +23,9 @@ const MAX_TEMPLATE_DEPTH = 8;
  */
 export const vue = (config = []) =>
   defineConfig([
-    ...plugin.configs['flat/recommended'].map((config) => ({
-      ...config,
-      ignores: [...(config.ignores ?? []), ...DATA_FILES],
+    ...plugin.configs['flat/recommended'].map((preset) => ({
+      ...preset,
+      ignores: [...(preset.ignores ?? []), ...DATA_FILES],
     })),
 
     {

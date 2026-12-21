@@ -45,6 +45,7 @@ export const importX = (config = []) =>
         'import-x/no-absolute-path': 'error',
         'import-x/no-cycle': 'error',
         'import-x/no-extraneous-dependencies': 'error',
+        'import-x/no-mutable-exports': 'error',
         'import-x/no-named-as-default': 'off',
         'import-x/no-named-as-default-member': 'off',
         'import-x/no-nodejs-modules': 'off',

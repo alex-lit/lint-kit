@@ -14,10 +14,10 @@ import { DATA_FILES, VUE_FILES } from '../base.js';
  */
 export const vueI18n = (config = []) =>
   defineConfig([
-    ...plugin.configs['flat/recommended'].map((config) =>
-      config.files
-        ? config
-        : { ...config, ignores: [...(config.ignores ?? []), ...DATA_FILES] },
+    ...plugin.configs['flat/recommended'].map((preset) =>
+      preset.files
+        ? preset
+        : { ...preset, ignores: [...(preset.ignores ?? []), ...DATA_FILES] },
     ),
 
     {

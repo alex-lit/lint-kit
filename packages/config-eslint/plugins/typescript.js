@@ -18,9 +18,9 @@ export const typescript = (config = []) =>
     // `plugin.configs.strict`/`stylistic` содержат блоки без ключа `files`,
     // поэтому они также применялись бы к файлам с данными, которые вообще не JavaScript.
     ...[...plugin.configs.strict, ...plugin.configs.stylistic].map(
-      (config) => ({
-        ...config,
-        ignores: [...(config.ignores ?? []), ...DATA_FILES],
+      (preset) => ({
+        ...preset,
+        ignores: [...(preset.ignores ?? []), ...DATA_FILES],
       }),
     ),
 

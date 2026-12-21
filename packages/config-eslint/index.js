@@ -89,8 +89,10 @@ export const plugins = {
  *
  * @returns {import('eslint').Linter.Config[]}
  */
-export const defineConfig = ({ options = {}, plugins = [] } = {}) =>
-  defineFlatConfig([base, plugins, options]);
+export const defineConfig = ({
+  options = {},
+  plugins: pluginConfigs = [],
+} = {}) => defineFlatConfig([base, pluginConfigs, options]);
 
 export {
   base,

@@ -42,9 +42,7 @@ const askPlugins = async (packageIds, index, result) => {
   });
 
   if (isCancel(selected)) {
-    onCancel();
-
-    return;
+    return onCancel();
   }
 
   return askPlugins(packageIds, index + 1, {
@@ -65,13 +63,7 @@ const askPackages = async (packageIds) => {
     required: true,
   });
 
-  if (isCancel(selected)) {
-    onCancel();
-
-    return;
-  }
-
-  return selected;
+  return isCancel(selected) ? onCancel() : selected;
 };
 
 /**
@@ -117,6 +109,8 @@ export const collectSelection = async ({
 
   const plugins = await askPlugins(selected, 0, {});
 
+  // `undefined` - штатный результат отмены выбора.
+  // eslint-disable-next-line consistent-return
   return plugins === undefined ? undefined : { packageIds: selected, plugins };
 };
 

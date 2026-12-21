@@ -55,6 +55,7 @@ export const sonar = (config = []) =>
         'sonarjs/assertions-in-tests': 'off', // vitest/expect-expect
         'sonarjs/class-name': 'off', // @typescript-eslint/naming-convention
         'sonarjs/duplicates-in-character-class': 'off', // regexp/no-dupe-characters-character-class
+        'sonarjs/expression-complexity': ['error', { max: 4 }],
         'sonarjs/no-commented-code': 'warn', // шумное правило, оставляем предупреждением
         'sonarjs/no-control-regex': 'off', // no-control-regex
         'sonarjs/no-delete-var': 'off', // no-delete-var

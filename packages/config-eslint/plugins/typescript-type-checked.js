@@ -29,26 +29,31 @@ export const typescriptTypeChecked = (config = []) =>
     // `plugin.configs.strict`/`stylistic` содержат блоки без ключа `files`,
     // поэтому они также применялись бы к файлам с данными, которые вообще не JavaScript.
     ...[...plugin.configs.strict, ...plugin.configs.stylistic].map(
-      (config) => ({
-        ...config,
-        ignores: [...(config.ignores ?? []), ...DATA_FILES],
+      (preset) => ({
+        ...preset,
+        ignores: [...(preset.ignores ?? []), ...DATA_FILES],
       }),
     ),
 
     // Правила с анализом типов имеют смысл только там, где доступна информация о типах.
-    ...plugin.configs.strictTypeChecked.map((config) => ({
-      ...config,
+    ...plugin.configs.strictTypeChecked.map((preset) => ({
+      ...preset,
       files: TS_FILES,
     })),
-    ...plugin.configs.stylisticTypeChecked.map((config) => ({
-      ...config,
+    ...plugin.configs.stylisticTypeChecked.map((preset) => ({
+      ...preset,
       files: TS_FILES,
     })),
 
     {
       files: TS_FILES,
       languageOptions: { parserOptions: { projectService: true } },
-      rules: TS_RULES,
+      rules: {
+        ...TS_RULES,
+        // Правила ниже требуют информации о типах, поэтому недоступны в `typescript()`.
+        '@typescript-eslint/no-unsafe-type-assertion': 'error',
+        '@typescript-eslint/switch-exhaustiveness-check': 'error',
+      },
     },
     {
       files: TEST_FILES,

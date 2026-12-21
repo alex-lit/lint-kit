@@ -37,4 +37,10 @@ export const NO_RESTRICTED_SYNTAX = [
     selector:
       'VariableDeclarator[init.callee.name="useRouter"][id.name!="$router"]',
   },
+  {
+    message:
+      'Не используйте двойное приведение через unknown. Опишите тип или используйте type guard.',
+    selector:
+      "TSAsExpression[expression.type='TSAsExpression'][expression.typeAnnotation.type='TSUnknownKeyword']",
+  },
 ];

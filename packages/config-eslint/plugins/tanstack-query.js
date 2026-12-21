@@ -16,9 +16,9 @@ export const tanstackQuery = (config = []) =>
   defineConfig([
     // В поставляемой конфигурации нет ключа `files`, поэтому она также
     // затрагивала бы файлы с данными.
-    ...plugin.configs['flat/recommended'].map((config) => ({
-      ...config,
-      ignores: [...(config.ignores ?? []), ...DATA_FILES],
+    ...plugin.configs['flat/recommended'].map((preset) => ({
+      ...preset,
+      ignores: [...(preset.ignores ?? []), ...DATA_FILES],
     })),
     { rules: { '@tanstack/query/infinite-query-property-order': 'off' } },
 

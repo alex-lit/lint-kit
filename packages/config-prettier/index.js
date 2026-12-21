@@ -70,5 +70,7 @@ export const plugins = {
  *
  * @returns {import('prettier').Config} Конфигурация Prettier
  */
-export const defineConfig = ({ options = {}, plugins = [] } = {}) =>
-  mergeConfigs(DEFAULTS, ...plugins, options);
+export const defineConfig = ({
+  options = {},
+  plugins: pluginConfigs = [],
+} = {}) => mergeConfigs(DEFAULTS, ...pluginConfigs, options);
