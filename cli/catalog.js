@@ -104,6 +104,11 @@ const STYLELINT_PLUGINS = [
     recommended: false,
   },
   { hint: 'Порядок свойств и селекторов', id: 'order', recommended: true },
+  {
+    hint: 'Числовые шкалы (нужна своя конфигурация)',
+    id: 'scales',
+    recommended: false,
+  },
   { hint: 'Правила SCSS', id: 'scss', recommended: true },
   { hint: 'Пустые селекторы', id: 'selectorNoEmpty', recommended: true },
   { hint: 'CSS-вложенность', id: 'useNesting', recommended: true },

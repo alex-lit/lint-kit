@@ -1,4 +1,67 @@
 
+## v226.0.0
+
+[compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@225.2.1...v226.0.0)
+
+### 🚀 Enhancements
+
+- **@alexlit/config-eslint:** Обновить правила jsdoc, perfectionist, sonarjs, tailwindcss и unicorn ([d7aff2a7](https://github.com/alex-lit/lint-kit/commit/d7aff2a7))
+- **@alexlit/config-stylelint:** Добавить плагин scales ([581fdbbb](https://github.com/alex-lit/lint-kit/commit/581fdbbb))
+
+### 📖 Documentation
+
+- Добавить ссылку на установщик Lint Kit в README пакетов ([c95f6c36](https://github.com/alex-lit/lint-kit/commit/c95f6c36))
+
+### 🏡 Chore
+
+- **@alexlit/config-eslint:** Bump version ([be1b241b](https://github.com/alex-lit/lint-kit/commit/be1b241b))
+- **@alexlit/config-eslint:** Bump version ([3b4ce84f](https://github.com/alex-lit/lint-kit/commit/3b4ce84f))
+- Wip ([dbf27e42](https://github.com/alex-lit/lint-kit/commit/dbf27e42))
+- **@alexlit/config-eslint:** Bump version ([ab043c24](https://github.com/alex-lit/lint-kit/commit/ab043c24))
+- **@alexlit/config-eslint:** Обновить зависимости unrs-resolver и eslint-plugin-import-x ([5004311e](https://github.com/alex-lit/lint-kit/commit/5004311e))
+- **@alexlit/config-eslint:** Bump version ([cb34b12d](https://github.com/alex-lit/lint-kit/commit/cb34b12d))
+- Wip ([0b2b6d06](https://github.com/alex-lit/lint-kit/commit/0b2b6d06))
+- **@alexlit/config-stylelint:** Bump version ([46442668](https://github.com/alex-lit/lint-kit/commit/46442668))
+- **@alexlit/config-eslint:** Bump version ([7b63131c](https://github.com/alex-lit/lint-kit/commit/7b63131c))
+- **@alexlit/config-hooks:** Bump version ([822980a3](https://github.com/alex-lit/lint-kit/commit/822980a3))
+- **@alexlit/config-eslint:** Bump version ([6a0790f6](https://github.com/alex-lit/lint-kit/commit/6a0790f6))
+- Обновить зависимости и версии пакетов ([72b325e1](https://github.com/alex-lit/lint-kit/commit/72b325e1))
+- **@alexlit/config-eslint:** Bump version ([dd32c305](https://github.com/alex-lit/lint-kit/commit/dd32c305))
+- **@alexlit/config-eslint:** Обновить зависимости eslint и typescript-eslint ([08c686d7](https://github.com/alex-lit/lint-kit/commit/08c686d7))
+- **@alexlit/config-eslint:** Bump version ([58bdcd8d](https://github.com/alex-lit/lint-kit/commit/58bdcd8d))
+- **@alexlit/config-eslint:** Bump version ([67ba5266](https://github.com/alex-lit/lint-kit/commit/67ba5266))
+- Wip ([a13881eb](https://github.com/alex-lit/lint-kit/commit/a13881eb))
+- **@alexlit/config-stylelint:** Bump version ([cea5035d](https://github.com/alex-lit/lint-kit/commit/cea5035d))
+- **@alexlit/config-eslint:** Bump version ([56a2b8fd](https://github.com/alex-lit/lint-kit/commit/56a2b8fd))
+- Обновить зависимости ([f76bdde0](https://github.com/alex-lit/lint-kit/commit/f76bdde0))
+- **@alexlit/config-stylelint:** Bump version ([fed132a6](https://github.com/alex-lit/lint-kit/commit/fed132a6))
+- **@alexlit/config-prettier:** Bump version ([0d5ec3d6](https://github.com/alex-lit/lint-kit/commit/0d5ec3d6))
+- **@alexlit/config-stylelint:** Bump version ([1cc44333](https://github.com/alex-lit/lint-kit/commit/1cc44333))
+- **@alexlit/config-eslint:** Bump version ([a12e6e6e](https://github.com/alex-lit/lint-kit/commit/a12e6e6e))
+- **@alexlit/config-npmlint:** Bump version ([75dbe075](https://github.com/alex-lit/lint-kit/commit/75dbe075))
+- Обновить зависимости ([c9abce9b](https://github.com/alex-lit/lint-kit/commit/c9abce9b))
+- **@alexlit/config-eslint:** Bump version ([2cbd6410](https://github.com/alex-lit/lint-kit/commit/2cbd6410))
+- Обновить зависимости ([07d90958](https://github.com/alex-lit/lint-kit/commit/07d90958))
+- **@alexlit/config-eslint:** Bump version ([6190a7da](https://github.com/alex-lit/lint-kit/commit/6190a7da))
+- **@alexlit/config-eslint:** Обновить зависимости eslint-plugin-jsdoc и @es-joy/jsdoccomment ([7d5c67db](https://github.com/alex-lit/lint-kit/commit/7d5c67db))
+- **@alexlit/config-eslint:** Bump version ([a73be951](https://github.com/alex-lit/lint-kit/commit/a73be951))
+- Обновить зависимости ([f662f096](https://github.com/alex-lit/lint-kit/commit/f662f096))
+- **@alexlit/config-stylelint:** Bump version ([d01eb23e](https://github.com/alex-lit/lint-kit/commit/d01eb23e))
+- **@alexlit/config-eslint:** Bump version ([a4e6138c](https://github.com/alex-lit/lint-kit/commit/a4e6138c))
+- **@alexlit/config-eslint:** Bump version ([15071a7f](https://github.com/alex-lit/lint-kit/commit/15071a7f))
+- **@alexlit/config-eslint:** Bump version ([e23841c6](https://github.com/alex-lit/lint-kit/commit/e23841c6))
+- **@alexlit/config-stylelint:** Bump version ([5140a89d](https://github.com/alex-lit/lint-kit/commit/5140a89d))
+- Обновить зависимости ([34616950](https://github.com/alex-lit/lint-kit/commit/34616950))
+- **@alexlit/config-eslint:** Bump version ([f1e749af](https://github.com/alex-lit/lint-kit/commit/f1e749af))
+- Обновить зависимости ([788fd339](https://github.com/alex-lit/lint-kit/commit/788fd339))
+- **@alexlit/config-hooks:** Bump version ([74e2efd5](https://github.com/alex-lit/lint-kit/commit/74e2efd5))
+- **@alexlit/config-eslint:** Bump version ([1eb5d3cb](https://github.com/alex-lit/lint-kit/commit/1eb5d3cb))
+- Обновить зависимости ([7dd224ce](https://github.com/alex-lit/lint-kit/commit/7dd224ce))
+
+### ❤️ Contributors
+
+- Alexey Litovchenko ([@alex-lit](https://github.com/alex-lit))
+
 ## v225.2.1
 
 [compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@225.2.0...v225.2.1)
