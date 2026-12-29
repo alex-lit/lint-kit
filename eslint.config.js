@@ -5,7 +5,7 @@ export default defineConfig({
   options: [
     { files: ['**/*.js'], rules: { 'no-restricted-imports': 'off' } },
     {
-      files: ['cli/**/*.test.js'],
+      files: ['cli/**/*.test.js', 'scripts/**/*.test.js'],
       rules: { 'vitest/no-import-node-test': 'off' },
     },
   ],

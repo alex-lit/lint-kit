@@ -32,11 +32,11 @@
     "utils"
   ],
   "scripts": {
-    "lint": "cd ../../ && ./scripts/lint.css.sh",
-    "ou": "../../scripts/ou.sh",
-    "release": "../../scripts/release.sh",
-    "semver": "../../scripts/semver.sh",
-    "up": "../../scripts/up.sh"
+    "lint": "node ../../scripts/lint.js css",
+    "ou": "node ../../scripts/outdated.js",
+    "release": "node ../../scripts/release.js",
+    "semver": "node ../../scripts/semver.js",
+    "up": "node ../../scripts/update.js"
   },
   "dependencies": {
     "@double-great/stylelint-a11y": "^3.8.4",

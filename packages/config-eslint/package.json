@@ -37,11 +37,11 @@
   "scripts": {
     "inspect": "npx @eslint/config-inspector@latest --no-open",
     "inspect:build": "npx @eslint/config-inspector@latest build",
-    "lint": "cd ../../ && ./scripts/lint.es.sh",
-    "ou": "../../scripts/ou.sh",
-    "release": "../../scripts/release.sh",
-    "semver": "../../scripts/semver.sh",
-    "up": "../../scripts/up.sh"
+    "lint": "node ../../scripts/lint.js es",
+    "ou": "node ../../scripts/outdated.js",
+    "release": "node ../../scripts/release.js",
+    "semver": "node ../../scripts/semver.js",
+    "up": "node ../../scripts/update.js"
   },
   "dependencies": {
     "@eslint/js": "^10.0.1",

@@ -27,11 +27,11 @@
     "index.json"
   ],
   "scripts": {
-    "lint": "cd ../../ && ./scripts/lint.md.sh",
-    "ou": "../../scripts/ou.sh",
-    "release": "../../scripts/release.sh",
-    "semver": "../../scripts/semver.sh",
-    "up": "../../scripts/up.sh"
+    "lint": "node ../../scripts/lint.js md",
+    "ou": "node ../../scripts/outdated.js",
+    "release": "node ../../scripts/release.js",
+    "semver": "node ../../scripts/semver.js",
+    "up": "node ../../scripts/update.js"
   },
   "dependencies": {
     "markdownlint": "^0.42.2",

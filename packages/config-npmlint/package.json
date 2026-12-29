@@ -36,11 +36,11 @@
     "lockfile-lint.mjs"
   ],
   "scripts": {
-    "lint": "cd ../../ && ./scripts/lint.npm.sh",
-    "ou": "../../scripts/ou.sh",
-    "release": "../../scripts/release.sh",
-    "semver": "../../scripts/semver.sh",
-    "up": "../../scripts/up.sh"
+    "lint": "node ../../scripts/lint.js npm",
+    "ou": "node ../../scripts/outdated.js",
+    "release": "node ../../scripts/release.js",
+    "semver": "node ../../scripts/semver.js",
+    "up": "node ../../scripts/update.js"
   },
   "dependencies": {
     "lockfile-lint": "^5.1.2",

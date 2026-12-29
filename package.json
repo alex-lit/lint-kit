@@ -53,26 +53,27 @@
     "packages",
     "prettier.config.js",
     "scripts",
+    "!scripts/**/*.test.js",
     "stylelint.config.js"
   ],
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "check:editorconfig": "./scripts/check.editorconfig.sh",
-    "i": "./scripts/i.sh",
-    "lint": "time ./scripts/lint.sh",
-    "lint:css": "time ./scripts/lint.css.sh",
-    "lint:es": "time ./scripts/lint.es.sh",
-    "lint:html": "time ./scripts/lint.html.sh",
-    "lint:md": "time ./scripts/lint.md.sh",
-    "lint:npm": "time ./scripts/lint.npm.sh",
-    "ou": "./scripts/ou.sh",
+    "check:editorconfig": "node ./scripts/check-editorconfig.js",
+    "i": "node ./scripts/reinstall.js",
+    "lint": "node ./scripts/lint.js",
+    "lint:css": "node ./scripts/lint.js css",
+    "lint:es": "node ./scripts/lint.js es",
+    "lint:html": "node ./scripts/lint.js html",
+    "lint:md": "node ./scripts/lint.js md",
+    "lint:npm": "node ./scripts/lint.js npm",
+    "ou": "node ./scripts/outdated.js",
     "prepare": "simple-git-hooks",
-    "release": "./scripts/release.sh",
-    "semver": "./scripts/semver.sh",
-    "test": "node --test \"cli/**/*.test.js\"",
-    "up": "./scripts/up.sh"
+    "release": "node ./scripts/release.js",
+    "semver": "node ./scripts/semver.js",
+    "test": "node --test \"cli/**/*.test.js\" \"scripts/**/*.test.js\"",
+    "up": "node ./scripts/update.js"
   },
   "simple-git-hooks": {
     "pre-commit": "npx lint-staged",

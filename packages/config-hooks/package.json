@@ -31,10 +31,10 @@
     "lint-staged.js"
   ],
   "scripts": {
-    "ou": "../../scripts/ou.sh",
-    "release": "../../scripts/release.sh",
-    "semver": "../../scripts/semver.sh",
-    "up": "../../scripts/up.sh"
+    "ou": "node ../../scripts/outdated.js",
+    "release": "node ../../scripts/release.js",
+    "semver": "node ../../scripts/semver.js",
+    "up": "node ../../scripts/update.js"
   },
   "dependencies": {
     "@commitlint/cli": "^21.3.0",
