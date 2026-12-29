@@ -1,4 +1,39 @@
 
+## v226.0.1
+
+[compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@226.0.0...v226.0.1)
+
+### 📖 Documentation
+
+- **@alexlit/config-stylelint:** Убрать лишнюю ссылку из README ([7d2c4d3f](https://github.com/alex-lit/lint-kit/commit/7d2c4d3f))
+
+### 🏡 Chore
+
+- **@alexlit/config-stylelint:** Bump version ([2670eafd](https://github.com/alex-lit/lint-kit/commit/2670eafd))
+- Wip ([8cf857e4](https://github.com/alex-lit/lint-kit/commit/8cf857e4))
+- **@alexlit/config-eslint:** Bump version ([692944db](https://github.com/alex-lit/lint-kit/commit/692944db))
+- **@alexlit/config-eslint:** Bump version ([4469b6e1](https://github.com/alex-lit/lint-kit/commit/4469b6e1))
+- **@alexlit/config-eslint:** Bump version ([950a8f01](https://github.com/alex-lit/lint-kit/commit/950a8f01))
+- Обновить зависимости ([479b8c4d](https://github.com/alex-lit/lint-kit/commit/479b8c4d))
+- **@alexlit/config-eslint:** Bump version ([39e8f153](https://github.com/alex-lit/lint-kit/commit/39e8f153))
+- **@alexlit/config-eslint:** Bump version ([98cc9863](https://github.com/alex-lit/lint-kit/commit/98cc9863))
+- Обновить зависимости ([5379444a](https://github.com/alex-lit/lint-kit/commit/5379444a))
+- **@alexlit/config-eslint:** Bump version ([9b69b0b2](https://github.com/alex-lit/lint-kit/commit/9b69b0b2))
+- **@alexlit/config-stylelint:** Bump version ([472202c5](https://github.com/alex-lit/lint-kit/commit/472202c5))
+- Обновить зависимости ([dfef1e2e](https://github.com/alex-lit/lint-kit/commit/dfef1e2e))
+- **@alexlit/config-prettier:** Bump version ([f5ffc5a4](https://github.com/alex-lit/lint-kit/commit/f5ffc5a4))
+- **@alexlit/config-stylelint:** Bump version ([822a5a64](https://github.com/alex-lit/lint-kit/commit/822a5a64))
+- **@alexlit/config-eslint:** Bump version ([2a09c088](https://github.com/alex-lit/lint-kit/commit/2a09c088))
+- Обновить зависимости ([c9657b9c](https://github.com/alex-lit/lint-kit/commit/c9657b9c))
+- **@alexlit/config-eslint:** Bump version ([39ae72c6](https://github.com/alex-lit/lint-kit/commit/39ae72c6))
+- **@alexlit/config-prettier:** Bump version ([bcea1d3a](https://github.com/alex-lit/lint-kit/commit/bcea1d3a))
+- **@alexlit/config-stylelint:** Bump version ([f6cb2964](https://github.com/alex-lit/lint-kit/commit/f6cb2964))
+- **@alexlit/config-npmlint:** Bump version ([005c447a](https://github.com/alex-lit/lint-kit/commit/005c447a))
+
+### ❤️ Contributors
+
+- Alexey Litovchenko ([@alex-lit](https://github.com/alex-lit))
+
 ## v226.0.0
 
 [compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@225.2.1...v226.0.0)

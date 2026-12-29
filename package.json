@@ -1,6 +1,6 @@
 {
   "name": "@alexlit/lint-kit",
-  "version": "226.0.0",
+  "version": "226.0.1",
   "private": false,
   "description": "Preset of configuration files and dependencies for linting web applications (designed for Vue.js with TypeScript)",
   "keywords": [
@@ -79,7 +79,7 @@
     "commit-msg": "npx commitlint --edit"
   },
   "dependencies": {
-    "@clack/prompts": "^1.9.0",
+    "@clack/prompts": "^1.9.1",
     "jsonc-parser": "^3.3.1"
   },
   "devDependencies": {
