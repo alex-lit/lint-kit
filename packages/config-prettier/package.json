@@ -1,6 +1,6 @@
 {
   "name": "@alexlit/config-prettier",
-  "version": "29.4.0",
+  "version": "29.5.0",
   "private": false,
   "description": "prettier config",
   "keywords": [
@@ -45,10 +45,10 @@
     "@prettier/plugin-xml": "^3.4.2",
     "@prettier/plugin-yuku": "^0.0.4",
     "prettier": "^3.10.3",
-    "prettier-plugin-jsdoc": "^1.10.0",
+    "prettier-plugin-jsdoc": "^1.11.1",
     "prettier-plugin-mdc": "^0.2.1",
     "prettier-plugin-packagejson": "^3.1.0",
-    "prettier-plugin-sh": "^0.20.2",
+    "prettier-plugin-sh": "^0.21.0",
     "prettier-plugin-solidity": "^2.5.0",
     "prettier-plugin-sort-json": "^4.3.0",
     "prettier-plugin-sql": "^0.20.0",
