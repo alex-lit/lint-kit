@@ -1,3 +1,21 @@
 {
-  "extends": "npm-package-json-lint-config-default"
+  "extends": "npm-package-json-lint-config-default",
+  "rules": {
+    "no-archive-dependencies": "error",
+    "no-archive-devDependencies": "error",
+    "no-archive-peerDependencies": "error",
+    "no-duplicate-properties": "error",
+    "no-file-dependencies": "error",
+    "no-file-devDependencies": "error",
+    "no-file-peerDependencies": "error",
+    "no-git-dependencies": "error",
+    "no-git-devDependencies": "error",
+    "no-git-peerDependencies": "error",
+    "no-repeated-dependencies": "error",
+    "prefer-alphabetical-dependencies": "error",
+    "prefer-alphabetical-devDependencies": "error",
+    "prefer-alphabetical-optionalDependencies": "error",
+    "prefer-alphabetical-peerDependencies": "error",
+    "require-version": "off"
+  }
 }

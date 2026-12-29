@@ -56,6 +56,7 @@ test('--yes создаёт конфиги и патчит package.json', async (
     'stylelint.config.js',
     'linthtml.config.js',
     '.markdownlint.json',
+    '.lockfile-lintrc.js',
     '.npmpackagejsonlintrc.json',
     'commitlint.config.js',
     'lint-staged.config.js',

@@ -181,7 +181,10 @@ export const PACKAGES = [
     title: 'Markdownlint',
   },
   {
-    configs: [{ file: '.npmpackagejsonlintrc.json', kind: 'npmlint' }],
+    configs: [
+      { file: '.npmpackagejsonlintrc.json', kind: 'npmlint' },
+      { file: '.lockfile-lintrc.js', kind: 'lockfilelint' },
+    ],
     hint: 'package.json и lockfile',
     id: 'npmlint',
     name: '@alexlit/config-npmlint',

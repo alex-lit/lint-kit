@@ -6,13 +6,11 @@
 
 Готовая конфигурация
 [npm-package-json-lint](https://github.com/tclindner/npm-package-json-lint) для
-`package.json`: рекомендованный базовый конфиг
-`npm-package-json-lint-config-default` (обязательные `name` и `version`,
-корректный формат имени и версии, типы всех разделов манифеста) плюс подключение
-одной строкой через `extends`.
-
-Формат пакета - JSON: npm-package-json-lint загружает конфиги только в JSON/YAML
-и не поддерживает JS-конфиги.
+`package.json`: базовый `npm-package-json-lint-config-default` плюс проверки
+дубликатов, сортировки зависимостей и запрета `file:`/git/архивных зависимостей.
+А также политики [lockfile-lint](https://github.com/lirantal/lockfile-lint) для
+`package-lock.json`: только HTTPS, хост `registry.npmjs.org` и строгий
+sha512-integrity.
 
 ## Содержание
 
@@ -32,9 +30,7 @@ npx @alexlit/lint-kit --only npmlint
 ```
 
 Он установит `@alexlit/config-npmlint`, создаст `.npmpackagejsonlintrc.json` и
-добавит скрипт `lint:npm` в `package.json`. Если конфиг уже существует, рядом
-появится `.npmpackagejsonlintrc.json.example`. Плагинов у пакета нет, поэтому
-выбор плагинов не появится.
+`.lockfile-lintrc.js` и добавит скрипт `lint:npm` в `package.json`.
 
 ## Конфигурация
 
@@ -43,39 +39,51 @@ npx @alexlit/lint-kit --only npmlint
 { "extends": "@alexlit/config-npmlint" }
 ```
 
+```js
+// .lockfile-lintrc.js
+export { default } from '@alexlit/config-npmlint/lockfile-lint';
+```
+
+`lockfile-lint` не поддерживает `extends`, поэтому политики подключаются
+реэкспортом из пакета. Без `.lockfile-lintrc.*` валидаторы не включаются.
+
 Скрипт для `package.json` (установщик добавляет его сам):
 
 ```json
 {
   "scripts": {
-    "lint:lockfile": "lockfile-lint --type npm --path package-lock.json && npmPkgJsonLint ."
+    "lint:npm": "npmPkgJsonLint . && lockfile-lint --type npm --path package-lock.json"
   }
 }
 ```
 
-Готово: линтер работает с набором правил пакета.
-
 ## Настройка
 
-Перечислите нужные правила в своём `.npmpackagejsonlintrc.json` - собственные
-ключи перекрывают одноимённые правила из `extends`. Значение правила: `"error"`,
-`"warning"` или `"off"`.
+Свои правила в `.npmpackagejsonlintrc.json` перекрывают `extends`:
 
 ```json
 // .npmpackagejsonlintrc.json
 {
   "extends": "@alexlit/config-npmlint",
 
-  "rules": { "keywords-type": "warning", "require-version": "off" }
+  "rules": { "keywords-type": "warning", "require-version": "error" }
 }
 ```
 
-Ошибку можно не снять, а ослабить - замените `"error"` на `"warning"`, чтобы
-проблема не ломала сборку.
+`require-version` в пакете отключён, потому что пресет рассчитан в том числе на
+private-приложения.
 
-Кроме `package.json` пакет умеет проверять `package-lock.json` через
-[lockfile-lint](https://github.com/lirantal/lockfile-lint) - бинарь уже входит в
-зависимости пакета.
+Политики lockfile-lint расширяются в JS-конфиге поверх пакета:
+
+```js
+// .lockfile-lintrc.js
+import config from '@alexlit/config-npmlint/lockfile-lint';
+
+export default {
+  ...config,
+  'allowed-hosts': [...config['allowed-hosts'], 'npm.example.com'],
+};
+```
 
 ## Ручная установка
 
@@ -85,7 +93,7 @@ npx @alexlit/lint-kit --only npmlint
 npm i @alexlit/config-npmlint -D
 ```
 
-Дальше возьмите конфиг из раздела [«Конфигурация»](#конфигурация) и добавьте
+Дальше создайте конфиги из раздела [«Конфигурация»](#конфигурация) и добавьте
 скрипт `lint:npm` в `package.json`.
 
 ## Полезные ссылки

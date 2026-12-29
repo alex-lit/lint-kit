@@ -1,6 +1,6 @@
 {
   "name": "@alexlit/config-npmlint",
-  "version": "10.5.1",
+  "version": "11.0.0",
   "private": false,
   "description": "npmlint config",
   "keywords": [
@@ -25,10 +25,15 @@
   "maintainers": [
     "Alexey Litovchenko <alex.lit@outlook.com> (https://github.com/alex-lit)"
   ],
+  "exports": {
+    ".": "./index.json",
+    "./lockfile-lint": "./lockfile-lint.mjs"
+  },
   "main": "index.json",
   "files": [
     "README.md",
-    "index.json"
+    "index.json",
+    "lockfile-lint.mjs"
   ],
   "scripts": {
     "lint": "cd ../../ && ./scripts/lint.npm.sh",

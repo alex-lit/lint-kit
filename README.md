@@ -48,7 +48,7 @@ stylelint-плагинов пока объявляет несовместимы�
 | [hooks](packages/config-hooks/README.md)               | Git-хуки (commitlint, lint-staged) |
 | [htmllint](packages/config-htmllint/README.md)         | Линтинг HTML                       |
 | [markdownlint](packages/config-markdownlint/README.md) | Линтинг Markdown                   |
-| [npmlint](packages/config-npmlint/README.md)           | Линтинг `package.json`             |
+| [npmlint](packages/config-npmlint/README.md)           | Линтинг `package.json` и lockfile  |
 | [prettier](packages/config-prettier/README.md)         | Форматирование кода                |
 | [stylelint](packages/config-stylelint/README.md)       | Линтинг CSS                        |
 

@@ -78,6 +78,13 @@ test('JSON-конфиги корректны', () => {
   assert.deepEqual(npmlint, { extends: '@alexlit/config-npmlint' });
 });
 
+test('lockfilelint реэкспортирует конфиг пакета', () => {
+  assert.equal(
+    renderConfig('lockfilelint', { packageIds: [], plugins: [] }),
+    "export { default } from '@alexlit/config-npmlint/lockfile-lint';\n",
+  );
+});
+
 test('рекомендуемые наборы не пустые', () => {
   assert.equal(getRecommendedPlugins(getPackage('eslint')).length, 14);
   assert.equal(getRecommendedPlugins(getPackage('prettier')).length, 6);

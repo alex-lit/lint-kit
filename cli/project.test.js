@@ -94,6 +94,8 @@ test('detectPackageManager проверяет --pm', async () => {
 
 test('detectConfigs находит файлы и ключи package.json', async () => {
   const cwd = await createProject({
+    '.lockfile-lintrc.js':
+      "export { default } from '@alexlit/config-npmlint/lockfile-lint';\n",
     'eslint.config.mjs': 'export default [];',
     'package.json': JSON.stringify({ prettier: {} }),
   });
@@ -101,6 +103,7 @@ test('detectConfigs находит файлы и ключи package.json', async
   const configs = await detectConfigs(cwd, { prettier: {} });
 
   assert.equal(configs.eslint, 'eslint.config.mjs');
+  assert.equal(configs.lockfilelint, '.lockfile-lintrc.js');
   assert.equal(configs.prettier, 'package.json#prettier');
   assert.equal(configs.stylelint, undefined);
 

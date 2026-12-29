@@ -114,6 +114,8 @@ const RENDERERS = {
   'htmllint': () =>
     "import { defineConfig } from '@alexlit/config-htmllint';\n\nexport default defineConfig();\n",
   'lint-staged': ({ packageIds }) => renderLintStaged(packageIds),
+  'lockfilelint': () =>
+    "export { default } from '@alexlit/config-npmlint/lockfile-lint';\n",
   'markdownlint': () => renderJson({ extends: '@alexlit/config-markdownlint' }),
   'npmlint': () => renderJson({ extends: '@alexlit/config-npmlint' }),
   'prettier': ({ plugins }) =>
