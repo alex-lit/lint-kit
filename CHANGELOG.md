@@ -1,4 +1,8 @@
 
+## v226.1.1
+
+[compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@226.1.0...v226.1.1)
+
 ## v226.1.0
 
 [compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@226.0.1...v226.1.0)

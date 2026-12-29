@@ -1,6 +1,9 @@
+#!/usr/bin/env bash
 # Запускает линтер HTML
 
-source "$(dirname $0)"/../bash.config.sh
+cd "$(dirname "$0")/.." || exit 1
+
+source ./bash.config.sh
 
 FILES='**/*.html'
 

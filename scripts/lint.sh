@@ -1,15 +1,23 @@
+#!/usr/bin/env bash
 # Запускает линтеры
 
-source "$(dirname $0)"/../bash.config.sh
+cd "$(dirname "$0")/.." || exit 1
 
-OPTION=${1}
+source ./bash.config.sh
+
+OPTION=${1:-}
+STATUS=0
 
 echo -e "${YELLOW}Запускаю линтеры: ${GREEN}eslint, htmllint, markdownlint, npmlint, stylelint...${WHITE}"
 
-npm run lint:es ${OPTION}
-npm run lint:html
-npm run lint:md ${OPTION}
-npm run lint:npm
-npm run lint:css ${OPTION}
+npm run lint:es -- ${OPTION} || STATUS=$?
+npm run lint:html || STATUS=$?
+npm run lint:md -- ${OPTION} || STATUS=$?
+npm run lint:npm || STATUS=$?
+npm run lint:css -- ${OPTION} || STATUS=$?
 
-SAY_GOODBYE
+if [ "$STATUS" -eq 0 ]; then
+  SAY_GOODBYE
+fi
+
+exit "$STATUS"

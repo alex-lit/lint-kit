@@ -1,8 +1,9 @@
+#!/usr/bin/env bash
 # Обновляет версию пакета
 
 set -euo pipefail
 
-source "$(dirname $0)"/../bash.config.sh
+source "$(dirname "$0")/../bash.config.sh"
 
 VERSION=patch
 while [[ $# -gt 0 ]]; do
@@ -36,7 +37,7 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     *)
-      echo "Usage: $0 --patch|minor|major|premajor|preminor|prepatch|prerelease"
+      echo "Usage: $0 --patch|--minor|--major|--premajor|--preminor|--prepatch|--prerelease"
       exit 1
       ;;
   esac

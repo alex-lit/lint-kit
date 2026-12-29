@@ -1,9 +1,12 @@
+#!/usr/bin/env bash
 # Проверяет .editorconfig
 
-source "$(dirname $0)"/../bash.config.sh
+set -e
+
+source "$(dirname "$0")/../bash.config.sh"
 
 echo -e "${YELLOW}Проверяю .editorconfig...${WHITE}"
 
-npx editorconfig-checker
+editorconfig-checker
 
 SAY_GOODBYE

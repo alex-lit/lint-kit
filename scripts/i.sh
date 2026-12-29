@@ -1,6 +1,9 @@
+#!/usr/bin/env bash
 # Устанавливает зависимости
 
-source "$(dirname $0)"/../bash.config.sh
+set -e
+
+source "$(dirname "$0")/../bash.config.sh"
 
 echo -e "${YELLOW}Устанавливаю зависимости...${WHITE}"
 

@@ -1,6 +1,6 @@
 {
   "name": "@alexlit/lint-kit",
-  "version": "226.1.0",
+  "version": "226.1.1",
   "private": false,
   "description": "Preset of configuration files and dependencies for linting web applications (designed for Vue.js with TypeScript)",
   "keywords": [
@@ -84,6 +84,7 @@
   },
   "devDependencies": {
     "changelogen": "^0.6.2",
+    "editorconfig-checker": "^7.0.0",
     "radash": "^12.1.1"
   },
   "engines": {

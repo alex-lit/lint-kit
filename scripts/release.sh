@@ -1,8 +1,9 @@
+#!/usr/bin/env bash
 # Релиз пакета (коммит в npm и git)
 
 set -euo pipefail
 
-source "$(dirname $0)"/../bash.config.sh
+source "$(dirname "$0")/../bash.config.sh"
 
 VERSION=${1:-patch} # patch | minor | major
 
@@ -46,6 +47,6 @@ echo -e "${YELLOW}Коммит в ${GREEN}git${YELLOW}...${WHITE}"
 git push --follow-tags
 
 echo -e "${YELLOW}Публикация в ${GREEN}registry.npmjs.org${YELLOW}...${WHITE}"
-npm publish --no-git-checks
+npm publish
 
 SAY_GOODBYE
