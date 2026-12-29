@@ -1,4 +1,16 @@
 
+## v227.0.0
+
+[compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@226.1.1...v227.0.0)
+
+### 💅 Refactors
+
+- **@alexlit/lint-kit:** Перевести скрипты с bash на Node.js ([d1d90028](https://github.com/alex-lit/lint-kit/commit/d1d90028))
+
+### ❤️ Contributors
+
+- Alexey Litovchenko ([@alex-lit](https://github.com/alex-lit))
+
 ## v226.1.1
 
 [compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@226.1.0...v226.1.1)
