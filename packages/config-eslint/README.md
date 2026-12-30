@@ -14,6 +14,7 @@ JavaScript, TypeScript, Vue.js, JSON, YAML и импортов. Правила �
 - [Быстрый старт](#быстрый-старт)
 - [Конфигурация](#конфигурация)
 - [Плагины](#плагины)
+- [Версия ECMAScript](#версия-ecmascript)
 - [Правила с анализом типов](#правила-с-анализом-типов)
 - [Tailwind CSS](#tailwind-css)
 - [Prettier](#prettier)
@@ -98,6 +99,7 @@ export default defineConfig({
 | Плагин                            | Что делает                                    | Пакет                                                                                                           |
 | --------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `plugins.deMorgan()`              | Упрощает логические выражения                 | [`eslint-plugin-de-morgan`](https://github.com/azat-io/eslint-plugin-de-morgan)                                 |
+| `plugins.esX()`                   | Запрещает синтаксис ECMAScript ES Next        | [`eslint-plugin-es-x`](https://github.com/eslint-community/eslint-plugin-es-x)                                  |
 | `plugins.importX()`               | Проверяет импорты и модули                    | [`eslint-plugin-import-x`](https://github.com/un-ts/eslint-plugin-import-x)                                     |
 | `plugins.javascript()`            | Базовые правила JavaScript                    | [`@eslint/js`](https://eslint.org/)                                                                             |
 | `plugins.jsdoc()`                 | Проверяет JSDoc-комментарии                   | [`eslint-plugin-jsdoc`](https://github.com/gajus/eslint-plugin-jsdoc)                                           |
@@ -119,6 +121,68 @@ export default defineConfig({
 | `plugins.vueAccessibility()`      | Проверяет доступность Vue.js-компонентов      | [`eslint-plugin-vuejs-accessibility`](https://vue-a11y.github.io/eslint-plugin-vuejs-accessibility/)            |
 | `plugins.vueI18n()`               | Проверяет Vue.js I18n                         | [`@intlify/eslint-plugin-vue-i18n`](https://vue-i18n.intlify.dev/)                                              |
 | `plugins.zod()`                   | Проверяет Zod-схемы                           | [`eslint-plugin-zod`](https://github.com/marcalexiei/eslint-zod/tree/main/plugins/eslint-plugin-zod)            |
+
+## Версия ECMAScript
+
+`plugins.esX()` по умолчанию запрещает только экспериментальный синтаксис ES
+Next (`flat/no-new-in-esnext`). Целевая версия ECMAScript не выбирается -
+ограничения по версиям подключайте самостоятельно.
+
+Для этого передайте нужный пресет из `ES_X_CONFIGS` - реэкспортированных
+конфигов `eslint-plugin-es-x`:
+
+```js
+// eslint.config.js
+import {
+  defineConfig,
+  ES_X_CONFIGS,
+  FILES,
+  plugins,
+} from '@alexlit/config-eslint';
+
+export default defineConfig({
+  plugins: [
+    plugins.esX({ files: FILES, ...ES_X_CONFIGS['flat/restrict-to-es2022'] }),
+  ],
+});
+```
+
+Встроенный `no-new-in-esnext` остаётся в силе, а переданные пресеты и настройки
+применяются после него. Отключить отдельное правило можно последующим блоком с
+`'off'`.
+
+Пресет и точечное переопределение правил можно совместить, передав массив
+конфигов - они применяются по порядку:
+
+```js
+// eslint.config.js
+import {
+  defineConfig,
+  ES_X_CONFIGS,
+  FILES,
+  plugins,
+} from '@alexlit/config-eslint';
+
+export default defineConfig({
+  plugins: [
+    plugins.esX([
+      { files: FILES, ...ES_X_CONFIGS['flat/restrict-to-es2022'] },
+      { files: FILES, rules: { 'es-x/no-array-fromasync': 'off' } },
+    ]),
+  ],
+});
+```
+
+Как и у остальных плагинов, правила можно переопределить переданным конфигом:
+
+```js
+// eslint.config.js
+import { defineConfig, plugins } from '@alexlit/config-eslint';
+
+export default defineConfig({
+  plugins: [plugins.esX({ rules: { 'es-x/no-array-fromasync': 'off' } })],
+});
+```
 
 ## Правила с анализом типов
 

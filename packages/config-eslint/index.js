@@ -2,6 +2,7 @@ import { defineConfig as defineFlatConfig } from 'eslint/config';
 
 import { base } from './base.js';
 import { deMorgan } from './plugins/de-morgan.js';
+import { esX } from './plugins/es-x.js';
 import { importX } from './plugins/import-x.js';
 import { javascript } from './plugins/javascript.js';
 import { jsdoc } from './plugins/jsdoc.js';
@@ -33,6 +34,7 @@ import { zod } from './plugins/zod.js';
  */
 export const plugins = {
   deMorgan,
+  esX,
   importX,
   javascript,
   jsdoc,
@@ -106,5 +108,6 @@ export {
   VUE_FILES,
   YAML_FILES,
 } from './base.js';
+export { ES_X_CONFIGS } from './plugins/es-x.js';
 export { NO_RESTRICTED_SYNTAX } from './rules/restricted-syntax.js';
 export { TS_RULES } from './rules/typescript.js';

@@ -1,4 +1,5 @@
 import type { Linter } from 'eslint';
+import type EsXPlugin from 'eslint-plugin-es-x';
 
 /** Flat-конфиг ESLint. */
 export type Config = Linter.Config;
@@ -19,6 +20,14 @@ export type PluginConfig = Config | Config[];
 export interface Plugins {
   /** @see eslint-plugin-de-morgan */
   deMorgan(config?: PluginConfig): Config[];
+  /**
+   * Запрещает экспериментальный синтаксис ECMAScript ES Next.
+   *
+   * Целевая версия ECMAScript не выбирается.
+   *
+   * @see eslint-plugin-es-x
+   */
+  esX(config?: PluginConfig): Config[];
   /** @see eslint-plugin-import-x */
   importX(config?: PluginConfig): Config[];
   /** @see eslint */
@@ -86,6 +95,8 @@ export declare const base: Config[];
 
 export declare const DATA_FILES: string[];
 export declare const DTS_FILES: string[];
+/** Конфиги `eslint-plugin-es-x`, реэкспортированные для пользователей пакета. */
+export declare const ES_X_CONFIGS: typeof EsXPlugin.configs;
 export declare const FILES: string[];
 export declare const IGNORES: string[];
 export declare const JSON_FILES: string[];
