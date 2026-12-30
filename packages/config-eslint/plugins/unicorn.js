@@ -45,6 +45,9 @@ export const unicorn = (config = []) =>
         'unicorn/prefer-export-from': ['error', { checkUsedVariables: true }],
         'unicorn/prefer-https': 'error',
         'unicorn/prefer-import-meta-properties': 'warn',
+        // Iterator#toArray() из ES2025 не поддерживается в Safari до 18.4,
+        // поэтому для итераторов используем spread или Array.from.
+        'unicorn/prefer-iterator-to-array': 'off',
         'unicorn/prefer-json-import': 'warn',
         'unicorn/prefer-module': 'warn',
         'unicorn/prefer-node-protocol': 'warn',
@@ -59,6 +62,15 @@ export const unicorn = (config = []) =>
       // В конфигах `null` часто является допустимым значением.
       files: ['**/*.config.{js,cjs,mjs,ts,mts,cts}'],
       rules: { 'unicorn/no-null': 'off' },
+    },
+    {
+      files: ['**/pages/**'],
+      rules: {
+        'unicorn/filename-case': [
+          'error',
+          { case: 'kebabCase', ignore: [/^\[.*\]$/] },
+        ],
+      },
     },
     { files: DTS_FILES, rules: { 'unicorn/prefer-export-from': 'off' } },
     {
