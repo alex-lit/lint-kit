@@ -13,6 +13,7 @@
  */
 const ESLINT_PLUGINS = [
   { hint: 'Упрощает логические выражения', id: 'deMorgan', recommended: true },
+  { hint: 'Запрещает синтаксис ECMAScript ES Next', id: 'esX' },
   { hint: 'Базовые правила JavaScript', id: 'javascript', recommended: true },
   { hint: 'Проверяет импорты и модули', id: 'importX', recommended: true },
   { hint: 'Проверяет JSDoc-комментарии', id: 'jsdoc', recommended: true },

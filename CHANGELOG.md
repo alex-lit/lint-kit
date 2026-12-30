@@ -1,4 +1,17 @@
 
+## v227.1.0
+
+[compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@227.0.0...v227.1.0)
+
+### 🏡 Chore
+
+- **@alexlit/config-eslint:** Bump version ([d4ac8c58](https://github.com/alex-lit/lint-kit/commit/d4ac8c58))
+- **@alexlit/config-eslint:** Bump version ([18fcbb81](https://github.com/alex-lit/lint-kit/commit/18fcbb81))
+
+### ❤️ Contributors
+
+- Alexey Litovchenko ([@alex-lit](https://github.com/alex-lit))
+
 ## v227.0.0
 
 [compare changes](https://github.com/alex-lit/lint-kit/compare/@alexlit/lint-kit@226.1.1...v227.0.0)

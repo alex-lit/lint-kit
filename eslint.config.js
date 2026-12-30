@@ -12,6 +12,7 @@ export default defineConfig({
   plugins: [
     plugins.javascript(),
     plugins.deMorgan(),
+    plugins.esX(),
     plugins.importX(),
     plugins.jsdoc(),
     plugins.json(),
