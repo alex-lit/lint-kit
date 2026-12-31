@@ -24,8 +24,8 @@ const DEFAULTS = {
               allowProperties: ['position'],
               ignoreBlocks: [],
               presets: [
-                'EXTERNAL_GEOMETRY',
                 'CONTEXT_DEPENDENT',
+                'EXTERNAL_GEOMETRY',
                 'POSITIONING',
               ],
             },
