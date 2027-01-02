@@ -1,6 +1,6 @@
 {
   "name": "@alexlit/config-stylelint",
-  "version": "70.2.1",
+  "version": "70.2.2",
   "private": false,
   "description": "Stylelint config",
   "keywords": [
@@ -39,7 +39,7 @@
     "up": "node ../../scripts/update.js"
   },
   "dependencies": {
-    "@double-great/stylelint-a11y": "^3.8.4",
+    "@double-great/stylelint-a11y": "^3.8.5",
     "@morev/bem-stylelint-plugin": "^1.1.0",
     "postcss": "^8.5.35",
     "postcss-html": "^2.0.1",
